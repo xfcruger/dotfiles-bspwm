@@ -9,12 +9,12 @@ super + q
 # reload
 super + r
     bspc wm -r; pkill -USR1 -x sxhkd
-    
-# clipboard history (greenclip)
+
+# clipboard history
 super + v
-    rofi -modi "clipboard:greenclip print" -show clipboard -run-command '{cmd}'
+    CM_LAUNCHER=rofi clipmenu -p " Clipboard"
 super + shift + v
-    greenclip clear && dunstify -a "Clipboard" "History cleared"
+    clipdel -d ".*" && dunstify -a "Clipboard" "History cleared"
 
 # rofi
 super + d
