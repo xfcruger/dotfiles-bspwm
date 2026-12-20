@@ -98,7 +98,7 @@ cp -r -v "$SCRIPT_DIR/scripts/"* "$HOME/.scripts/"
 # Copy dotfiles
 echo "Copy dotfiles..."
 mkdir -p "$HOME/.config/"
-cp -r -v \
+cp -rf -v \
     "$SCRIPT_DIR/bspwm" \
     "$SCRIPT_DIR/dunst" \
     "$SCRIPT_DIR/kitty" \
