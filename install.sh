@@ -9,6 +9,8 @@ PACKAGESPACMAN=(
     "rofi"
     "yazi"
     "udevil"
+    "btop"
+    "libnotify"
     "polybar"
     "dunst"
     "kitty"
@@ -28,6 +30,7 @@ PACKAGESPACMAN=(
 
 PACKAGESPARU=(
     "picom-ftlabs-git"
+    "i3lock-color"
 )
 
 # Pacman Update
@@ -58,7 +61,7 @@ else
         echo "Installing paru from git..."
         sudo pacman -S --needed --noconfirm base-devel git
         rm -rf "$SCRIPT_DIR/paru"
-        git clone https://archlinux.org/paru.git "$SCRIPT_DIR/paru"
+        git clone https://archlinux.org "$SCRIPT_DIR/paru"
         (cd "$SCRIPT_DIR/paru" && makepkg -si)
         rm -rf "$SCRIPT_DIR/paru"
     elif [[ "$ans" == "p" ]]; then
@@ -71,7 +74,7 @@ else
 fi
 
 # Paru Packages
-echo "Install picom-ftlabs-git and helium-browser-bin"
+echo "Installing AUR packages..."
 for package in "${PACKAGESPARU[@]}"; do
     echo "Installing $package..."
     if paru -S --noconfirm --needed "$package"; then
@@ -82,22 +85,35 @@ for package in "${PACKAGESPARU[@]}"; do
 done
 
 # Copy wallpaper
-echo "Copy wallpaper.."
+echo "Copy wallpaper..."
+rm -rf "$HOME/.wallpapers"
 mkdir -p "$HOME/.wallpapers/"
-cp -v "$SCRIPT_DIR/wall.jpg" "$HOME/.wallpapers/"
+cp -rf -v "$SCRIPT_DIR/wall.jpg" "$HOME/.wallpapers/"
 
 # Copy fish config
 echo "Copy fish config..."
-sudo cp -r -v "$SCRIPT_DIR/cachyos-fish-config" /usr/share/
+sudo cp -rf -v "$SCRIPT_DIR/cachyos-fish-config" /usr/share/
 
 # Copy scripts
 echo "Copy scripts..."
+rm -rf "$HOME/.scripts"
 mkdir -p "$HOME/.scripts/"
-cp -r -v "$SCRIPT_DIR/scripts/"* "$HOME/.scripts/"
+cp -rf -v "$SCRIPT_DIR/scripts/"* "$HOME/.scripts/"
 
 # Copy dotfiles
 echo "Copy dotfiles..."
 mkdir -p "$HOME/.config/"
+rm -rf \
+    "$HOME/.config/bspwm" \
+    "$HOME/.config/dunst" \
+    "$HOME/.config/kitty" \
+    "$HOME/.config/picom" \
+    "$HOME/.config/polybar" \
+    "$HOME/.config/rofi" \
+    "$HOME/.config/sxhkd" \
+    "$HOME/.config/fastfetch" \
+    "$HOME/.config/yazi"
+
 cp -rf -v \
     "$SCRIPT_DIR/bspwm" \
     "$SCRIPT_DIR/dunst" \
@@ -107,6 +123,7 @@ cp -rf -v \
     "$SCRIPT_DIR/rofi" \
     "$SCRIPT_DIR/sxhkd" \
     "$SCRIPT_DIR/fastfetch" \
+    "$SCRIPT_DIR/yazi" \
     "$HOME/.config/"
 
 # Set permissions
