@@ -1,0 +1,88 @@
+[mgr]
+cwd = { fg = "#f44d0f", bold = true }
+
+hovered         = { fg = "#2a0c00", bg = "#f44d0f", bold = true }
+preview_hovered = { underline = true }
+
+find_keyword  = { fg = "#2a0c00", bg = "#f44d0f", bold = true }
+find_position = { fg = "#f44d0f", bg = "#2a0c00", bold = true }
+
+marker_copied   = { fg = "#86A68D", bg = "#86A68D" }
+marker_cut      = { fg = "#ab1c0a", bg = "#ab1c0a" }
+marker_marked   = { fg = "#f44d0f", bg = "#f44d0f" }
+marker_selected = { fg = "#f7d6c8", bg = "#f7d6c8" }
+
+tab_active   = { fg = "#2a0c00", bg = "#f44d0f", bold = true }
+tab_inactive = { fg = "#f7d6c8", bg = "#2a0c00" }
+tab_width    = 1
+
+count_copied   = { fg = "#2a0c00", bg = "#86A68D" }
+count_cut      = { fg = "#f7d6c8", bg = "#ab1c0a" }
+count_selected = { fg = "#2a0c00", bg = "#f44d0f" }
+
+border_symbol = "│"
+border_style  = { fg = "#ab1c0a" }
+
+[mode]
+normal_main = { fg = "#2a0c00", bg = "#f44d0f", bold = true }
+normal_alt  = { fg = "#f44d0f", bg = "#2a0c00" }
+
+select_main = { fg = "#f7d6c8", bg = "#ab1c0a", bold = true }
+select_alt  = { fg = "#ab1c0a", bg = "#2a0c00" }
+
+unset_main  = { fg = "#2a0c00", bg = "#f7d6c8", bold = true }
+unset_alt   = { fg = "#f7d6c8", bg = "#2a0c00" }
+
+[status]
+sep_left  = { open = "", close = "" }
+sep_right = { open = "", close = "" }
+
+progress_label  = { fg = "#f7d6c8", bold = true }
+progress_normal = { fg = "#f44d0f", bg = "#2a0c00" }
+progress_error  = { fg = "#ab1c0a", bg = "#2a0c00" }
+
+perm_type  = { fg = "#f44d0f" }
+perm_read  = { fg = "#86A68D" }
+perm_write = { fg = "#ab1c0a" }
+perm_exec  = { fg = "#f7d6c8" }
+perm_sep   = { fg = "#ab1c0a" }
+
+[input]
+border   = { fg = "#f44d0f" }
+title    = { fg = "#f44d0f", bold = true }
+value    = { fg = "#f7d6c8" }
+selected = { reversed = true }
+
+[pick]
+border   = { fg = "#f44d0f" }
+active   = { fg = "#2a0c00", bg = "#f44d0f", bold = true }
+inactive = { fg = "#f7d6c8" }
+
+[confirm]
+border  = { fg = "#ab1c0a" }
+title   = { fg = "#f44d0f", bold = true }
+content = { fg = "#f7d6c8" }
+list    = { fg = "#f7d6c8" }
+btn_yes = { fg = "#2a0c00", bg = "#f44d0f", bold = true }
+btn_no  = { fg = "#f7d6c8", bg = "#ab1c0a" }
+
+[which]
+mask            = { bg = "#2a0c00" }
+cand            = { fg = "#f44d0f", bold = true }
+rest            = { fg = "#ab1c0a" }
+desc            = { fg = "#f7d6c8" }
+separator       = " ➔ "
+separator_style = { fg = "#ab1c0a" }
+
+[notify]
+title_info  = { fg = "#f44d0f" }
+title_warn  = { fg = "#f7d6c8" }
+title_error = { fg = "#ab1c0a" }
+
+[filetype]
+rules = [
+    { url = "*/", fg = "#f44d0f", bold = true },
+    { url = "*", is = "exec", fg = "#86A68D", bold = true },
+    { mime = "application/{zip,rar,7z*,tar,gzip,xz,zstd,bzip*}", fg = "#ab1c0a" },
+    { mime = "{image,video}/*", fg = "#f7d6c8" }
+]
