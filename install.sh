@@ -7,6 +7,7 @@ PACKAGESPACMAN=(
     "bspwm"
     "sxhkd"
     "rofi"
+    "yazi"
     "udevil"
     "polybar"
     "dunst"
