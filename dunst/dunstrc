@@ -5,11 +5,11 @@
     width = 300
     height = (0, 300)
     origin = top-right
-    offset = (30, 40)
+    offset = (4, 46)
     scale = 0
     notification_limit = 5
 
-    font = JetBrainsMono Nerd Font 10
+    font = JetBrainsMono Nerd Font 12
     line_height = 0
     markup = full
     format = "<b>%a:</b> %s\n%b"
