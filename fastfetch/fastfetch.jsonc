@@ -1,117 +1,130 @@
 {
-  "$schema": "https://github.com",
-  "logo": {
-    "padding": {
-      "top": 1,
-      "left": 1,
-      "right": 3
-    }
-  },
-  "display": {
-    "separator": " : ",
-    "noBuffer": true,
-    "key": {
-      "type": "both"
-    }
-  },
-  "modules": [
-    {
-      "type": "custom",
-      "format": "┌──────────────────────────────────────────────────┐"
+    "$schema": "https://github.com",
+    "logo": {
+        "type": "small",
+        "color": {
+            "1": "#f44d0f",
+            "2": "#ab1c0a"
+        },
+        "padding": {
+            "top": 1,
+            "left": 2,
+            "right": 3
+        }
     },
-    {
-      "type": "chassis",
-      "keyColor": "magenta"
+    "display": {
+        "separator": " : ",
+        "color": {
+            "keys": "#f44d0f",
+            "title": "#f44d0f",
+            "separator": "#ab1c0a",
+            "output": "#f7d6c8"
+        }
     },
-    {
-      "type": "os",
-      "keyColor": "red"
-    },
-    {
-      "type": "kernel",
-      "keyColor": "yellow"
-    },
-    {
-      "type": "packages",
-      "disabled": ["flatpak", "snap", "appimage"],
-      "keyColor": "green"
-    },
-    {
-      "type": "display",
-      "keyColor": "cyan"
-    },
-    {
-      "type": "terminal",
-      "keyColor": "yellow"
-    },
-    {
-      "type": "wm",
-      "detectPlugin": false,
-      "keyColor": "yellow"
-    },
-    {
-      "type": "custom",
-      "format": "└──────────────────────────────────────────────────┘"
-    },
-    "break",
-    {
-      "type": "title",
-      "key": "",
-      "keyColor": "magenta",
-      "color": {
-        "user": "red",
-        "at": "white",
-        "host": "red"
-      }
-    },
-    {
-      "type": "custom",
-      "format": "┌──────────────────────────────────────────────────┐"
-    },
-    {
-      "type": "cpu",
-      "temp": true,
-      "keyColor": "blue"
-    },
-    {
-      "type": "gpu",
-      "temp": true,
-      "hideType": "integrated",
-      "format": "{vendor} {name} ({temperature})",
-      "keyColor": "blue"
-    },
-    {
-      "type": "gpu",
-      "hideType": "integrated",
-      "key": "GPU Driver",
-      "keyIcon": "",
-      "format": "{driver}",
-      "keyColor": "magenta"
-    },
-    {
-      "type": "memory",
-      "keyColor": "magenta"
-    },
-    {
-      "type": "disk",
-      "folders": "/",
-      "key": "OS Age",
-      "keyIcon": "",
-      "format": "{days} days",
-      "keyColor": "red"
-    },
-    {
-      "type": "uptime",
-      "keyColor": "red"
-    },
-    {
-      "type": "custom",
-      "format": "└──────────────────────────────────────────────────┘"
-    },
-    {
-      "type": "colors",
-      "paddingLeft": 2,
-      "symbol": "circle"
-    }
-  ]
+    "modules": [
+        "break",
+        {
+            "type": "custom",
+            "format": "\u001b[38;2;171;28;10m┌──────────────────────────────────────────┐"
+        },
+        {
+            "type": "host",
+            "key": "    Chassis",
+            "keyColor": "#f44d0f"
+        },
+        {
+            "type": "os",
+            "key": "  OS",
+            "keyColor": "#f44d0f"
+        },
+        {
+            "type": "kernel",
+            "key": "  Kernel",
+            "keyColor": "#f44d0f"
+        },
+        {
+            "type": "packages",
+            "key": "    Packages",
+            "keyColor": "#f44d0f"
+        },
+        {
+            "type": "display",
+            "key": "    Display",
+            "keyColor": "#f44d0f"
+        },
+        {
+            "type": "terminal",
+            "key": "  Terminal",
+            "keyColor": "#f44d0f"
+        },
+        {
+            "type": "wm",
+            "key": "  WM",
+            "keyColor": "#f44d0f"
+        },
+        {
+            "type": "custom",
+            "format": "\u001b[38;2;171;28;10m└──────────────────────────────────────────┘"
+        },
+        "break",
+        {
+            "type": "custom",
+            "format": "\u001b[38;2;171;28;10m┌──────────────────────────────────────────┐"
+        },
+        {
+            "type": "title",
+            "key": "  User",
+            "keyColor": "#f44d0f",
+            "color": {
+                "user": "#f44d0f",
+                "at": "#ab1c0a",
+                "host": "#f7d6c8"
+            }
+        },
+        {
+            "type": "custom",
+            "format": "\u001b[38;2;171;28;10m├──────────────────────────────────────────┤"
+        },
+        {
+            "type": "cpu",
+            "key": "  CPU",
+            "keyColor": "#f44d0f"
+        },
+        {
+            "type": "gpu",
+            "key": "    GPU",
+            "keyColor": "#f44d0f"
+        },
+        {
+            "type": "custom",
+            "key": "    Driver",
+            "keyColor": "#f44d0f",
+            "format": "nvidia (proprietary)"
+        },
+        {
+            "type": "memory",
+            "key": "  Memory",
+            "keyColor": "#f44d0f"
+        },
+        {
+            "type": "osage",
+            "key": "    OS Age",
+            "keyColor": "#f44d0f"
+        },
+        {
+            "type": "uptime",
+            "key": "  Uptime",
+            "keyColor": "#f44d0f"
+        },
+        {
+            "type": "custom",
+            "format": "\u001b[38;2;171;28;10m└──────────────────────────────────────────┘"
+        },
+        "break",
+        {
+            "type": "colors",
+            "symbol": "circle"
+        },
+        "break"
+    ]
 }
