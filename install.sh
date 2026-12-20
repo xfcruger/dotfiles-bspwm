@@ -32,6 +32,7 @@ PACKAGESPARU=(
     "picom-ftlabs-git"
     "i3lock-color"
     "udevil"
+    "rofi-greenclip"
 )
 
 # Pacman Update
