@@ -14,9 +14,13 @@ super + r
 super + d
     rofi -show drun
 
-# thunar
+# yazi (file manager)
 super + e
-    thunar
+    kitty -e yazi
+
+# btop (system monitor)
+super + b
+    kitty -e btop
 
 # helium browser
 super + h
@@ -36,9 +40,9 @@ XF86AudioMute
 
 # screenshot
 super + shift + d
-    maim | xclip -selection clipboard -t image/png
+    bash -c 'maim | xclip -selection clipboard -t image/png && dunstify -a "Screenshot" "Fullscreen copied to clipboard"'
 super + shift + s
-    maim -o -s | xclip -selection clipboard -t image/png
+    bash -c 'tmp=$(mktemp /tmp/shot.XXXXXX.png) && maim -o -s "$tmp" && xclip -selection clipboard -t image/png < "$tmp" && dunstify -a "Screenshot" "Area copied to clipboard"; rm -f "$tmp"'
 
 # focus
 super + {Left,Down,Up,Right}
@@ -55,9 +59,26 @@ super + {1-9,0}
 super + shift + {1-9,0}
     bspc node -d '^{1-9,10}'
 
+# window states
 super + {t,f,s}
     bspc node -t {tiled,fullscreen,floating}
 
 # power menu
 super + x
-    ~/.config/rofi/powermenu.sh
+    bash ~/.scripts/powermenu.sh
+
+# lock screen
+super + l
+    bash ~/.scripts/lock.sh
+
+# cpu & ram menus
+super + c
+    bash ~/.scripts/cpumenu.sh
+super + m
+    bash ~/.scripts/rammenu.sh
+
+# dunst notifications
+super + n
+    dunstctl history-pop
+super + shift + n
+    dunstctl close-all
