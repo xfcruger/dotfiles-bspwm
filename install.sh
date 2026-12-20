@@ -14,6 +14,7 @@ PACKAGESPACMAN=(
     "dunst"
     "kitty"
     "fish"
+    "firefox"
     "ttf-jetbrains-mono-nerd"
     "maim"
     "feh"
@@ -112,7 +113,8 @@ rm -rf \
     "$HOME/.config/rofi" \
     "$HOME/.config/sxhkd" \
     "$HOME/.config/fastfetch" \
-    "$HOME/.config/yazi"
+    "$HOME/.config/yazi" \
+    "$HOME/.config/btop"
 
 cp -rf -v \
     "$SCRIPT_DIR/bspwm" \
@@ -124,6 +126,7 @@ cp -rf -v \
     "$SCRIPT_DIR/sxhkd" \
     "$SCRIPT_DIR/fastfetch" \
     "$SCRIPT_DIR/yazi" \
+    "$SCRIPT_DIR/btop" \
     "$HOME/.config/"
 
 # Set permissions
@@ -132,8 +135,15 @@ chmod -v +x "$HOME/.config/bspwm/bspwmrc"
 chmod -v +x "$HOME/.config/sxhkd/sxhkdrc"
 chmod -v +x "$HOME/.scripts/"*.sh
 
-# Enable ly
-echo "Enable ly and check..."
-sudo systemctl enable --now ly@tty2.service && systemctl status ly@tty2.service --no-pager
+# Enable ly & show status
+echo "Enable ly and check status..."
+sudo systemctl enable --now ly@tty2.service && sudo systemctl status ly@tty2.service --no-pager
 
 echo "✓ All set!"
+
+if pgrep -x bspwm >/dev/null 2>&1; then
+    bspc wm -r
+    dunstify -u normal -a "Install Script" "✓ All set!" 
+else
+    echo "-> Run 'sudo reboot' to start your desktop environment."
+fi
