@@ -3,6 +3,8 @@
 dbus-update-activation-environment --systemd DISPLAY XAUTHORITY
 
 pgrep -x sxhkd > /dev/null || sxhkd &
+pgrep -x dunst > /dev/null || dunst &
+pgrep -x devmon > /dev/null || devmon &
 
 bspc monitor -d 1 2 3 4 5 6 7 8 9 10
 
@@ -33,6 +35,4 @@ pkill -x picom 2>/dev/null
 while pgrep -u "$UID" -x picom >/dev/null; do sleep 0.05; done
 picom --config "$HOME/.config/picom/picom.conf" -b
 
-pgrep -x dunst > /dev/null || dunst &
-pgrep -x udiskie > /dev/null || udiskie -t &
 "$HOME/.config/polybar/launch.sh" &
