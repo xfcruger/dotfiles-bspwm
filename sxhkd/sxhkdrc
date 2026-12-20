@@ -10,6 +10,10 @@ super + q
 super + r
     bspc wm -r; pkill -USR1 -x sxhkd
 
+# clipboard history (greenclip)
+super + v
+    rofi -modi "clipboard:greenclip print" -show clipboard -run-command '{cmd}'
+
 # rofi
 super + d
     rofi -show drun
