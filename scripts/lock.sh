@@ -1,18 +1,22 @@
 #!/usr/bin/env bash
 
-BG="2a0c00cc"        
-RING="ab1c0aff"      
-ACCENT="f44d0fff"    
-TEXT="f7d6c8ff"      
-WRONG="ff2a1aff"     
-CLEAR="00000000"     
+# Цвета под твою тему bspwm
+BG="2a0c00cc"
+RING="ab1c0aff"
+ACCENT="f44d0fff"
+TEXT="f7d6c8ff"
+WRONG="ff2a1aff"
+CLEAR="00000000"
 
 dunstctl set-paused true
 
 i3lock \
-  --blur 7 \
+  --blur 6 \
   --clock \
+  --force-clock \
   --indicator \
+  --radius=130 \
+  --ring-width=8 \
   --time-str="%H:%M:%S" \
   --date-str="%Y-%m-%d" \
   --time-font="JetBrainsMono Nerd Font" \
@@ -20,10 +24,16 @@ i3lock \
   --layout-font="JetBrainsMono Nerd Font" \
   --verif-font="JetBrainsMono Nerd Font" \
   --wrong-font="JetBrainsMono Nerd Font" \
-  --time-size=42 \
-  --date-size=16 \
-  --radius=110 \
-  --ring-width=6 \
+  --time-size=38 \
+  --date-size=15 \
+  --verif-size=16 \
+  --wrong-size=16 \
+  --layout-size=14 \
+  --time-pos="ix:iy-22" \
+  --date-pos="ix:iy+8" \
+  --layout-pos="ix:iy+32" \
+  --verif-pos="ix:iy+62" \
+  --wrong-pos="ix:iy+62" \
   --inside-color=$BG \
   --ring-color=$RING \
   --line-color=$CLEAR \
@@ -38,9 +48,9 @@ i3lock \
   --date-color=$TEXT \
   --verif-color=$TEXT \
   --wrong-color=$WRONG \
-  --verif-text="Проверка..." \
-  --wrong-text="Неверный пароль!" \
-  --noinput-text="Пусто" \
+  --verif-text="Checking..." \
+  --wrong-text="Wrong password!" \
+  --noinput-text="Empty" \
   --keylayout 1 \
   --layout-color=$TEXT
 
