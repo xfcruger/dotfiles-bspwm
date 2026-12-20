@@ -92,6 +92,11 @@ cp -v "$SCRIPT_DIR/wall.jpg" "$HOME/.wallpapers/"
 echo "Copy fish config..."
 sudo cp -r -v "$SCRIPT_DIR/cachyos-fish-config" /usr/share/
 
+# Copy scripts
+echo "Copy scripts..."
+mkdir -p "$HOME/.scripts/"
+cp -r -v "$SCRIPT_DIR/scripts/"* "$HOME/.scripts/"
+
 # Copy dotfiles
 echo "Copy dotfiles..."
 mkdir -p "$HOME/.config/"
@@ -110,7 +115,7 @@ cp -r -v \
 echo "Set +x permissions..."
 chmod -v +x "$HOME/.config/bspwm/bspwmrc"
 chmod -v +x "$HOME/.config/sxhkd/sxhkdrc"
-chmod -v +x "$HOME/.config/polybar/launch.sh"
+chmod -v +x "$HOME/.scripts/"*.sh
 
 # Enable ly
 echo "Enable ly..."
