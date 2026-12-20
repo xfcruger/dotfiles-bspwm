@@ -1,11 +1,11 @@
 configuration {
     modi: "drun,run";
-    font: "JetBrainsMono Nerd Font 11";
+    font: "JetBrainsMono Nerd Font 12";
     show-icons: true;
     icon-theme: "Adwaita";
     terminal: "kitty";
     drun-display-format: "{name}";
-    location: 0;
+    location: 6;
     disable-history: false;
     hide-scrollbar: true;
     matching: "fuzzy";
