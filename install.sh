@@ -28,7 +28,6 @@ PACKAGESPACMAN=(
 
 PACKAGESPARU=(
     "picom-ftlabs-git"
-    "helium-browser-bin"
 )
 
 # Pacman Update
