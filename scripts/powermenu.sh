@@ -18,7 +18,7 @@ chosen=$(printf "%s\n%s\n%s\n%s\n%s\n" "$lock" "$shutdown" "$reboot" "$suspend" 
          ')
 
 case "$chosen" in
-    "$lock")     bash ~/.config/bspwm/lock.sh ;;
+    "$lock")     bash ~/.scripts/lock.sh ;;
     "$shutdown") systemctl poweroff ;;
     "$reboot")   systemctl reboot ;;
     "$suspend")  bash ~/.scripts/lock.sh & systemctl suspend ;;
