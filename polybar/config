@@ -10,9 +10,9 @@ disabled = #f44d0f
 [bar/bar]
 width = 100%
 height = 24pt
-radius = 1
+radius = 0
 
-dpi = 95
+dpi = 96
 
 background = ${colors.background}
 foreground = ${colors.foreground}
@@ -30,10 +30,10 @@ module-margin = 1
 separator = |
 separator-foreground = ${colors.disabled}
 
-font-0 = monospace;2
+font-0 = "JetBrainsMono Nerd Font:size=10;2"
 
-modules-left = xworkspaces xwindow
-modules-right = filesystem pulseaudio xkeyboard memory cpu wlan eth date
+modules-left = bspwm xwindow
+modules-right = filesystem pulseaudio xkeyboard memory cpu eth date systray
 
 cursor-click = pointer
 cursor-scroll = ns-resize
@@ -43,16 +43,20 @@ wm-restack = bspwm
 
 [module/systray]
 type = internal/tray
-format-margin = 8pt
-tray-spacing = 16pt
+format-margin = 4pt
+tray-spacing = 8pt
+tray-size = 66%
 
-[module/xworkspaces]
-type = internal/xworkspaces
+[module/bspwm]
+type = internal/bspwm
+pin-workspaces = true
+enable-click = true
+enable-scroll = true
 
-label-active = %name%
-label-active-background = ${colors.background-alt}
-label-active-underline= ${colors.primary}
-label-active-padding = 1
+label-focused = %name%
+label-focused-background = ${colors.background-alt}
+label-focused-underline = ${colors.primary}
+label-focused-padding = 1
 
 label-occupied = %name%
 label-occupied-padding = 1
@@ -61,40 +65,42 @@ label-urgent = %name%
 label-urgent-background = ${colors.alert}
 label-urgent-padding = 1
 
-label-empty = 
+label-empty =
 label-empty-foreground = ${colors.disabled}
 label-empty-padding = 1
 
 [module/xwindow]
 type = internal/xwindow
-label = %title:0:60:...%
+label = %title:0:55:...%
 
 [module/filesystem]
 type = internal/fs
-interval = 25
+interval = 30
 
 mount-0 = /
 
 label-mounted = %{F#f44d0f}%mountpoint%%{F-} %percentage_used%%
-
 label-unmounted = %mountpoint% not mounted
 label-unmounted-foreground = ${colors.disabled}
 
 [module/pulseaudio]
 type = internal/pulseaudio
+use-ui-max = false
 
 format-volume-prefix = "VOL "
 format-volume-prefix-foreground = ${colors.primary}
 format-volume = <label-volume>
-
 label-volume = %percentage%%
 
 label-muted = muted
 label-muted-foreground = ${colors.disabled}
 
+click-right = pavucontrol
+
 [module/xkeyboard]
 type = internal/xkeyboard
 blacklist-0 = num lock
+blacklist-1 = scroll lock
 
 label-layout = %layout%
 label-layout-foreground = ${colors.primary}
@@ -106,14 +112,14 @@ label-indicator-background = ${colors.secondary}
 
 [module/memory]
 type = internal/memory
-interval = 2
+interval = 3
 format-prefix = "RAM "
 format-prefix-foreground = ${colors.primary}
 label = %percentage_used:2%%
 
 [module/cpu]
 type = internal/cpu
-interval = 2
+interval = 3
 format-prefix = "CPU "
 format-prefix-foreground = ${colors.primary}
 label = %percentage:2%%
@@ -124,11 +130,6 @@ interval = 5
 format-connected = <label-connected>
 format-disconnected = <label-disconnected>
 label-disconnected = %{F#f44d0f}%ifname%%{F#707880} disconnected
-
-[module/wlan]
-inherit = network-base
-interface-type = wireless
-label-connected = %{F#f44d0f}%ifname%%{F-} %essid%
 
 [module/eth]
 inherit = network-base
@@ -147,6 +148,6 @@ label-foreground = ${colors.primary}
 
 [settings]
 screenchange-reload = true
-pseudo-transparency = true
+pseudo-transparency = false
 
 ; vim:ft=dosini
