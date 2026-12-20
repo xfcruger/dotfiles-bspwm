@@ -2,6 +2,10 @@ if test -f /usr/share/cachyos-fish-config/conf.d/done.fish
     source /usr/share/cachyos-fish-config/conf.d/done.fish
 end
 
+if test -f /usr/share/cachyos-fish-config/conf.d/colors.fish
+    source /usr/share/cachyos-fish-config/conf.d/colors.fish
+end
+
 function fish_greeting
     fastfetch --config ~/.config/fastfetch/fastfetch.jsonc
 end
