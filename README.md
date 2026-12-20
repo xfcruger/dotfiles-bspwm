@@ -1,4 +1,4 @@
-# bspwm-dotfiles
+# Bspwm Dotfiles
 
 ## Installation
 
