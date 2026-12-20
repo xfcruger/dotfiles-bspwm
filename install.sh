@@ -134,6 +134,6 @@ chmod -v +x "$HOME/.scripts/"*.sh
 
 # Enable ly
 echo "Enable ly..."
-sudo systemctl enable --now ly@tty2.service
+sudo systemctl enable --now ly@tty2.service && systemctl status ly@tty2.service --no-pager
 
 echo "✓ All set!"
