@@ -18,6 +18,7 @@ PACKAGESPACMAN=(
     "ttf-jetbrains-mono-nerd"
     "maim"
     "feh"
+    "clipmenu"
     "xclip"
     "fastfetch"
     "xorg-xsetroot"
@@ -32,7 +33,6 @@ PACKAGESPARU=(
     "picom-ftlabs-git"
     "i3lock-color"
     "udevil"
-    "rofi-greenclip"
 )
 
 # Pacman Update
