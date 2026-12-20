@@ -12,8 +12,6 @@ chmod +x install.sh
 ```
 
 > **Note:** Intended for [CachyOS](https://cachyos.org) or other Arch-based distributions.
-> 
-> Special thanks to **@litebiter** for support.
 
 ---
 
