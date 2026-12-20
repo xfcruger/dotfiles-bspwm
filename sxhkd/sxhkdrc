@@ -21,10 +21,10 @@ super + e
 # btop (system monitor)
 super + b
     kitty -e btop
-
-# helium browser
+    
+# firefox browser
 super + h
-    helium-browser
+    firefox
 
 # quit
 super + shift + e
@@ -40,9 +40,9 @@ XF86AudioMute
 
 # screenshot
 super + shift + d
-    bash -c 'maim | xclip -selection clipboard -t image/png && dunstify -a "Screenshot" "Fullscreen copied to clipboard"'
+    bash ~/.scripts/screenshot.sh full
 super + shift + s
-    bash -c 'tmp=$(mktemp /tmp/shot.XXXXXX.png) && maim -o -s "$tmp" && xclip -selection clipboard -t image/png < "$tmp" && dunstify -a "Screenshot" "Area copied to clipboard"; rm -f "$tmp"'
+    bash ~/.scripts/screenshot.sh area
 
 # focus
 super + {Left,Down,Up,Right}
