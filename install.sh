@@ -8,7 +8,6 @@ PACKAGESPACMAN=(
     "sxhkd"
     "rofi"
     "yazi"
-    "udevil"
     "btop"
     "libnotify"
     "polybar"
@@ -31,6 +30,7 @@ PACKAGESPACMAN=(
 PACKAGESPARU=(
     "picom-ftlabs-git"
     "i3lock-color"
+    "udevil"
 )
 
 # Pacman Update
