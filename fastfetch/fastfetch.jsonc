@@ -1,38 +1,117 @@
 {
-  "$schema": "https://github.com/fastfetch-cli/fastfetch/raw/master/doc/json_schema.json",
+  "$schema": "https://github.com",
   "logo": {
-    "type": "small",
     "padding": {
-      "right": 2
+      "top": 1,
+      "left": 1,
+      "right": 3
     }
   },
   "display": {
-    "separator": "  "
+    "separator": " : ",
+    "noBuffer": true,
+    "key": {
+      "type": "both"
+    }
   },
   "modules": [
-    "title",
-    "separator",
-    "os",
-    "kernel",
-    "uptime",
-    "packages",
-    "shell",
-    "wm",
-    "terminal",
-    "terminalfont",
+    {
+      "type": "custom",
+      "format": "┌──────────────────────────────────────────────────┐"
+    },
+    {
+      "type": "chassis",
+      "keyColor": "magenta"
+    },
+    {
+      "type": "os",
+      "keyColor": "red"
+    },
+    {
+      "type": "kernel",
+      "keyColor": "yellow"
+    },
+    {
+      "type": "packages",
+      "disabled": ["flatpak", "snap", "appimage"],
+      "keyColor": "green"
+    },
     {
       "type": "display",
-      "compactType": "original-with-refresh-rate"
+      "keyColor": "cyan"
     },
-    "cpu",
-    "gpu",
-    "memory",
+    {
+      "type": "terminal",
+      "keyColor": "yellow"
+    },
+    {
+      "type": "wm",
+      "detectPlugin": false,
+      "keyColor": "yellow"
+    },
+    {
+      "type": "custom",
+      "format": "└──────────────────────────────────────────────────┘"
+    },
+    "break",
+    {
+      "type": "title",
+      "key": "",
+      "keyColor": "magenta",
+      "color": {
+        "user": "red",
+        "at": "white",
+        "host": "red"
+      }
+    },
+    {
+      "type": "custom",
+      "format": "┌──────────────────────────────────────────────────┐"
+    },
+    {
+      "type": "cpu",
+      "temp": true,
+      "keyColor": "blue"
+    },
+    {
+      "type": "gpu",
+      "temp": true,
+      "hideType": "integrated",
+      "format": "{vendor} {name} ({temperature})",
+      "keyColor": "blue"
+    },
+    {
+      "type": "gpu",
+      "hideType": "integrated",
+      "key": "GPU Driver",
+      "keyIcon": "",
+      "format": "{driver}",
+      "keyColor": "magenta"
+    },
+    {
+      "type": "memory",
+      "keyColor": "magenta"
+    },
     {
       "type": "disk",
       "folders": "/",
-      "showReadOnly": false
+      "key": "OS Age",
+      "keyIcon": "",
+      "format": "{days} days",
+      "keyColor": "red"
     },
-    "break",
-    "colors"
+    {
+      "type": "uptime",
+      "keyColor": "red"
+    },
+    {
+      "type": "custom",
+      "format": "└──────────────────────────────────────────────────┘"
+    },
+    {
+      "type": "colors",
+      "paddingLeft": 2,
+      "symbol": "circle"
+    }
   ]
 }
