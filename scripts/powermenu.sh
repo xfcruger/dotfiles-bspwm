@@ -21,6 +21,6 @@ case "$chosen" in
     "$lock")     bash ~/.config/bspwm/lock.sh ;;
     "$shutdown") systemctl poweroff ;;
     "$reboot")   systemctl reboot ;;
-    "$suspend")  bash ~/.config/bspwm/lock.sh & systemctl suspend ;;
+    "$suspend")  bash ~/.scripts/lock.sh & systemctl suspend ;;
     "$logout")   bspc quit ;;
 esac
