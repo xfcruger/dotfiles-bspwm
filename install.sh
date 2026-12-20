@@ -61,7 +61,7 @@ else
         echo "Installing paru from git..."
         sudo pacman -S --needed --noconfirm base-devel git
         rm -rf "$SCRIPT_DIR/paru"
-        git clone https://archlinux.org "$SCRIPT_DIR/paru"
+        git clone https://archlinux.org/paru.git "$SCRIPT_DIR/paru"
         (cd "$SCRIPT_DIR/paru" && makepkg -si)
         rm -rf "$SCRIPT_DIR/paru"
     elif [[ "$ans" == "p" ]]; then
