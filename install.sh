@@ -141,6 +141,7 @@ chmod -v +x "$HOME/.scripts/"*.sh
 echo "Enable ly and check status..."
 sudo systemctl enable --now ly@tty2.service && sudo systemctl status ly@tty2.service --no-pager
 # Allow wakeup toggle without password for suspend
+echo "Configure wakeup permissions..."
 echo "$USER ALL=(ALL) NOPASSWD: /usr/bin/tee /proc/acpi/wakeup" | sudo tee /etc/sudoers.d/wakeup >/dev/null
 sudo chmod 440 /etc/sudoers.d/wakeup
 
@@ -148,7 +149,8 @@ echo "✓ All set!"
 
 if pgrep -x bspwm >/dev/null 2>&1; then
     bspc wm -r
-    dunstify -u normal -a "Install Script" "✓ All set!" 
+    dunstify -u normal -a "Install Script" "✓ All set!"
 else
     echo "-> Run 'sudo reboot' to start your desktop environment."
 fi
+
