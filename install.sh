@@ -7,7 +7,6 @@ PACKAGESPACMAN=(
     "bspwm"
     "sxhkd"
     "rofi"
-    "yazi"
     "btop"
     "libnotify"
     "polybar"
@@ -25,6 +24,8 @@ PACKAGESPACMAN=(
     "xclip"
     "fastfetch"
     "pavucontrol"
+    "libarchive"
+    "file"
     "xorg-xset"
     "xorg-xsetroot"
     "xorg-xrandr"
@@ -124,7 +125,7 @@ CONFIG_DIRS=(
     "rofi"
     "sxhkd"
     "fastfetch"
-    "yazi"
+    "cava"
 )
 
 for dir in "${CONFIG_DIRS[@]}"; do
