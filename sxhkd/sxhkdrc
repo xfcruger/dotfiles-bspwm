@@ -47,9 +47,9 @@ super + n
 super + shift + n
     bash ~/.scripts/dunst.sh clear
 
-super + c
+super + shift + c
     bash ~/.scripts/cpumenu.sh
-super + shift + m
+super + shift + r
     bash ~/.scripts/rammenu.sh
 
 XF86AudioRaiseVolume
