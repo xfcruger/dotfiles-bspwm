@@ -1,6 +1,8 @@
 #!/usr/bin/env bash
 
-processes=$(ps -eo pid,pcpu,comm --sort=-pcpu | tail -n +2 | grep -vE "[[:space:]](ps|rofi)$" | head -n 10 | awk '{
+pgrep -x rofi >/dev/null && exit 0
+
+processes=$(ps -eo pid,pcpu,comm --sort=-pcpu | tail -n +2 | grep -vE "[[:space:]](ps|rofi|cpumenu\.sh)$" | head -n 10 | awk '{
     pid=$1; cpu=$2;
     $1=""; $2="";
     sub(/^[[:space:]]+/, "");
