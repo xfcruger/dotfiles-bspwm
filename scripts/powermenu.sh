@@ -25,11 +25,11 @@ case "$chosen" in
     "$reboot")   systemctl reboot ;;
     "$suspend")
         for dev in GPP0 GPP8 GP12 GP13 XHC0 GPP2 PTXH; do
-            grep -q "$dev.*enabled" /proc/acpi/wakeup && echo "$dev" | sudo tee /proc/acpi/wakeup >/dev/null
+            grep -qE "^${dev}[[:space:]].*enabled" /proc/acpi/wakeup && echo "$dev" | sudo tee /proc/acpi/wakeup >/dev/null
         done
         bash ~/.scripts/lock.sh &
-        sleep 0.3
+        sleep 1
         systemctl suspend
         ;;
-    "$logout")   bspc quit ;;
+    "$logout")   pkill -x clipmenud 2>/dev/null; bspc quit ;;
 esac
