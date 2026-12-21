@@ -17,16 +17,19 @@ PACKAGESPACMAN=(
     "firefox"
     "ttf-jetbrains-mono-nerd"
     "maim"
+    "slop"
     "feh"
     "clipmenu"
     "xclip"
     "fastfetch"
+    "pavucontrol"
     "xorg-xset"
     "xorg-xsetroot"
     "xorg-xrandr"
     "xorg-xinit"
     "xorg-server"
     "base-devel"
+    "git"
     "ly"
 )
 
@@ -56,17 +59,15 @@ if command -v paru >/dev/null 2>&1; then
     echo "✓ paru already installed"
 else
     echo "Paru helper needed"
-    echo "Install from git or pacman"
-    echo "p = pacman g = git"
+    echo "p = pacman | g = git"
     read -r -p "Continue? (p/g): " ans
 
     if [[ "$ans" == "g" ]]; then
         echo "Installing paru from git..."
-        sudo pacman -S --needed --noconfirm base-devel git
-        rm -rf "$SCRIPT_DIR/paru"
-        git clone https://archlinux.org/paru.git "$SCRIPT_DIR/paru"
-        (cd "$SCRIPT_DIR/paru" && makepkg -si)
-        rm -rf "$SCRIPT_DIR/paru"
+        rm -rf /tmp/paru-build
+        git clone https://aur.archlinux.org/paru.git /tmp/paru-build
+        (cd /tmp/paru-build && makepkg -si --noconfirm)
+        rm -rf /tmp/paru-build
     elif [[ "$ans" == "p" ]]; then
         echo "Installing paru from pacman..."
         sudo pacman -S --noconfirm --needed paru
@@ -88,67 +89,76 @@ for package in "${PACKAGESPARU[@]}"; do
 done
 
 # Copy wallpaper
-echo "Copy wallpaper..."
-rm -rf "$HOME/.wallpapers"
-mkdir -p "$HOME/.wallpapers/"
-cp -rf -v "$SCRIPT_DIR/wall.jpg" "$HOME/.wallpapers/"
+if [ -f "$SCRIPT_DIR/wall.jpg" ]; then
+    echo "Copy wallpaper..."
+    rm -rf "$HOME/.wallpapers"
+    mkdir -p "$HOME/.wallpapers/"
+    cp -rf -v "$SCRIPT_DIR/wall.jpg" "$HOME/.wallpapers/"
+fi
 
 # Copy fish config
-echo "Copy fish config..."
-sudo cp -rf -v "$SCRIPT_DIR/cachyos-fish-config" /usr/share/
+if [ -d "$SCRIPT_DIR/cachyos-fish-config" ]; then
+    echo "Copy fish config..."
+    sudo cp -rf -v "$SCRIPT_DIR/cachyos-fish-config" /usr/share/
+fi
 
 # Copy scripts
-echo "Copy scripts..."
-rm -rf "$HOME/.scripts"
-mkdir -p "$HOME/.scripts/"
-cp -rf -v "$SCRIPT_DIR/scripts/"* "$HOME/.scripts/"
+if [ -d "$SCRIPT_DIR/scripts" ]; then
+    echo "Copy scripts..."
+    rm -rf "$HOME/.scripts"
+    mkdir -p "$HOME/.scripts/"
+    cp -rf -v "$SCRIPT_DIR/scripts/"* "$HOME/.scripts/"
+fi
 
 # Copy dotfiles
 echo "Copy dotfiles..."
 mkdir -p "$HOME/.config/"
-rm -rf \
-    "$HOME/.config/bspwm" \
-    "$HOME/.config/dunst" \
-    "$HOME/.config/kitty" \
-    "$HOME/.config/picom" \
-    "$HOME/.config/polybar" \
-    "$HOME/.config/rofi" \
-    "$HOME/.config/sxhkd" \
-    "$HOME/.config/fastfetch" \
-    "$HOME/.config/yazi" \
+CONFIG_DIRS=(
+    "bspwm"
+    "dunst"
+    "kitty"
+    "picom"
+    "polybar"
+    "rofi"
+    "sxhkd"
+    "fastfetch"
+    "yazi"
+)
 
-cp -rf -v \
-    "$SCRIPT_DIR/bspwm" \
-    "$SCRIPT_DIR/dunst" \
-    "$SCRIPT_DIR/kitty" \
-    "$SCRIPT_DIR/picom" \
-    "$SCRIPT_DIR/polybar" \
-    "$SCRIPT_DIR/rofi" \
-    "$SCRIPT_DIR/sxhkd" \
-    "$SCRIPT_DIR/fastfetch" \
-    "$SCRIPT_DIR/yazi" \
-    "$HOME/.config/"
+for dir in "${CONFIG_DIRS[@]}"; do
+    if [ -d "$SCRIPT_DIR/$dir" ]; then
+        rm -rf "$HOME/.config/$dir"
+        cp -rf -v "$SCRIPT_DIR/$dir" "$HOME/.config/"
+    fi
+done
 
 # Set permissions
 echo "Set +x permissions..."
-chmod -v +x "$HOME/.config/bspwm/bspwmrc"
-chmod -v +x "$HOME/.config/sxhkd/sxhkdrc"
-chmod -v +x "$HOME/.scripts/"*.sh
+[ -f "$HOME/.config/bspwm/bspwmrc" ] && chmod -v +x "$HOME/.config/bspwm/bspwmrc"
+[ -d "$HOME/.scripts" ] && find "$HOME/.scripts" -maxdepth 1 -type f -name "*.sh" -exec chmod -v +x {} +
 
-# Enable ly & show status
-echo "Enable ly and check status..."
-sudo systemctl enable --now ly@tty2.service && sudo systemctl status ly@tty2.service --no-pager
 # Allow wakeup toggle without password for suspend
 echo "Configure wakeup permissions..."
 echo "$USER ALL=(ALL) NOPASSWD: /usr/bin/tee /proc/acpi/wakeup" | sudo tee /etc/sudoers.d/wakeup >/dev/null
 sudo chmod 440 /etc/sudoers.d/wakeup
 
+# Set default shell to fish
+if command -v fish >/dev/null 2>&1 && [[ "$SHELL" != *"fish" ]]; then
+    echo "Set fish as default shell..."
+    sudo chsh -s /usr/bin/fish "$USER" || true
+fi
+
+# Enable ly without tty2 conflict
+echo "Enable ly..."
+sudo systemctl disable getty@tty2.service 2>/dev/null || true
+sudo systemctl enable ly@tty2.service || true
+
 echo "✓ All set!"
 
 if pgrep -x bspwm >/dev/null 2>&1; then
-    bspc wm -r
-    dunstify -u normal -a "Install Script" "✓ All set!"
+    bspc wm -r || true
+    sleep 0.3
+    dunstify -t 2500 -h string:x-dunst-stack-tag:system-notify -h int:transient:1 -a "Install Script" "✓ All set!" 2>/dev/null || true
 else
     echo "-> Run 'sudo reboot' to start your desktop environment."
 fi
-
