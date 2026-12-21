@@ -32,8 +32,5 @@ xset r rate 250 40 &
 xsetroot -cursor_name left_ptr &
 feh --no-fehbg --bg-fill "$HOME/.wallpapers/wall.jpg" &
 
-pkill -x picom 2>/dev/null
-while pgrep -u "$UID" -x picom >/dev/null; do sleep 0.05; done
-picom --config "$HOME/.config/picom/picom.conf" -b
-
-"$HOME/.config/polybar/launch.sh" &
+"$HOME/.scripts/picom.sh" &
+"$HOME/.scripts/polybar.sh" &
