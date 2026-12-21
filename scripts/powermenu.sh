@@ -1,5 +1,7 @@
 #!/usr/bin/env bash
 
+pgrep -x rofi >/dev/null && exit 0
+
 lock="  Lock"
 shutdown="  Shutdown"
 reboot="  Reboot"
@@ -26,6 +28,7 @@ case "$chosen" in
             grep -q "$dev.*enabled" /proc/acpi/wakeup && echo "$dev" | sudo tee /proc/acpi/wakeup >/dev/null
         done
         bash ~/.scripts/lock.sh &
+        sleep 0.3
         systemctl suspend
         ;;
     "$logout")   bspc quit ;;
