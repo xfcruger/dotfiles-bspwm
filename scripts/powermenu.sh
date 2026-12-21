@@ -26,7 +26,7 @@ case "$chosen" in
             grep -q "$dev.*enabled" /proc/acpi/wakeup && echo "$dev" | sudo tee /proc/acpi/wakeup >/dev/null
         done
         bash ~/.scripts/lock.sh &
-        sleep 0.5
+        sleep 0.1
         systemctl suspend
         ;;
     "$logout")   bspc quit ;;
