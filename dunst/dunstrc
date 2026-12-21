@@ -8,6 +8,7 @@
     offset = (6, 48)
     scale = 0
     notification_limit = 5
+    indicate_hidden = no
 
     font = JetBrainsMono Nerd Font 12
     line_height = 0
@@ -38,7 +39,7 @@
     history_length = 20
     startup_notification = false
     dmenu = /usr/bin/rofi -dmenu -p dunst:
-    browser = /usr/bin/helium-browser
+    browser = /usr/bin/firefox
     always_run_script = true
 
     mouse_left_click = close_current
@@ -62,3 +63,7 @@
     foreground = "#ffffff"
     frame_color = "#ff2a1a"
     timeout = 0
+
+[ignore_system_notify]
+    stack_tag = "system-notify"
+    history_ignore = yes
