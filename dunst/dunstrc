@@ -4,7 +4,7 @@
 
     width = 300
     height = (0, 300)
-    origin = top-right
+    origin = top-center
     offset = (6, 48)
     scale = 0
     notification_limit = 5
