@@ -1,42 +1,57 @@
-# kitty
 super + Return
     kitty
 
-# close
-super + q
-    bspc node -c
-
-# reload
-super + r
-    bspc wm -r; pkill -USR1 -x sxhkd
-
-# clipboard history
-super + v
-    CM_LAUNCHER=rofi clipmenu -p " Clipboard"
-super + shift + v
-    clipdel -d ".*" && dunstify -a "Clipboard" "History cleared"
-
-# rofi
 super + d
     rofi -show drun
 
-# yazi (file manager)
+super + b
+    firefox
+
 super + e
     kitty -e yazi
 
-# btop (system monitor)
-super + b
+super + Escape
     kitty -e btop
-    
-# firefox browser
-super + h
-    firefox
 
-# quit
-super + shift + e
+super + q
+    bspc node -c
+
+super + r
+    pkill -USR1 -x sxhkd; bspc wm -r; killall -q dunst; dunst &
+
+super + l
+    bash ~/.scripts/lock.sh
+
+super + x
+    bash ~/.scripts/powermenu.sh
+
+super + shift + q
     bspc quit
 
-# audio
+super + v
+    CM_LAUNCHER=rofi clipmenu -p " Clipboard"
+super + shift + v
+    clipdel -d ".*" && dunstify -t 2500 -h string:x-dunst-stack-tag:system-notify -h int:transient:1 -a "Clipboard" "History cleared"
+
+Print
+    bash ~/.scripts/screenshot.sh full
+shift + Print
+    bash ~/.scripts/screenshot.sh area
+super + shift + d
+    bash ~/.scripts/screenshot.sh full
+super + shift + s
+    bash ~/.scripts/screenshot.sh area
+
+super + n
+    dunstctl history-pop
+super + shift + n
+    bash ~/.scripts/dunst.sh clear
+
+super + c
+    bash ~/.scripts/cpumenu.sh
+super + shift + m
+    bash ~/.scripts/rammenu.sh
+
 XF86AudioRaiseVolume
     wpctl set-volume -l 1.0 @DEFAULT_AUDIO_SINK@ 5%+
 XF86AudioLowerVolume
@@ -44,47 +59,28 @@ XF86AudioLowerVolume
 XF86AudioMute
     wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle
 
-# screenshot
-super + shift + d
-    bash ~/.scripts/screenshot.sh full
-super + shift + s
-    bash ~/.scripts/screenshot.sh area
+super + t
+    bspc node -t tiled
+super + shift + t
+    bspc node -t pseudo_tiled
+super + s
+    bspc node -t floating
+super + f
+    bspc node -t fullscreen
+super + m
+    bspc desktop -l next
 
-# focus
 super + {Left,Down,Up,Right}
     bspc node -f {west,south,north,east}
 
-# move
 super + shift + {Left,Down,Up,Right}
     bspc node -s {west,south,north,east}
 
-# workspaces
+super + ctrl + {Left,Down,Up,Right}
+    bspc node -z {left -20 0,bottom 0 20,top 0 -20,right 20 0}
+
 super + {1-9,0}
     bspc desktop -f '^{1-9,10}'
 
 super + shift + {1-9,0}
     bspc node -d '^{1-9,10}'
-
-# window states
-super + {t,f,s}
-    bspc node -t {tiled,fullscreen,floating}
-
-# power menu
-super + x
-    bash ~/.scripts/powermenu.sh
-
-# lock screen
-super + l
-    bash ~/.scripts/lock.sh
-
-# cpu & ram menus
-super + c
-    bash ~/.scripts/cpumenu.sh
-super + m
-    bash ~/.scripts/rammenu.sh
-
-# dunst notifications
-super + n
-    dunstctl history-pop
-super + shift + n
-    dunstctl close-all
