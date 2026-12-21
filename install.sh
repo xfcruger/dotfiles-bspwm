@@ -140,6 +140,9 @@ chmod -v +x "$HOME/.scripts/"*.sh
 # Enable ly & show status
 echo "Enable ly and check status..."
 sudo systemctl enable --now ly@tty2.service && sudo systemctl status ly@tty2.service --no-pager
+# Allow wakeup toggle without password for suspend
+echo "$USER ALL=(ALL) NOPASSWD: /usr/bin/tee /proc/acpi/wakeup" | sudo tee /etc/sudoers.d/wakeup >/dev/null
+sudo chmod 440 /etc/sudoers.d/wakeup
 
 echo "✓ All set!"
 
