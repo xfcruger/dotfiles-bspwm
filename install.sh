@@ -21,6 +21,7 @@ PACKAGESPACMAN=(
     "clipmenu"
     "xclip"
     "fastfetch"
+    "xorg-xset"
     "xorg-xsetroot"
     "xorg-xrandr"
     "xorg-xinit"
