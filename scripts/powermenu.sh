@@ -28,7 +28,6 @@ case "$chosen" in
             grep -qE "^${dev}[[:space:]].*enabled" /proc/acpi/wakeup && echo "$dev" | sudo tee /proc/acpi/wakeup >/dev/null
         done
         bash ~/.scripts/lock.sh &
-        sleep 1
         systemctl suspend
         ;;
     "$logout")   pkill -x clipmenud 2>/dev/null; bspc quit ;;
