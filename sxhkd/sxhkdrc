@@ -45,9 +45,9 @@ XF86AudioMute
     wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle
 
 # screenshot
-super + shift + s
-    bash ~/.scripts/screenshot.sh full
 super + shift + d
+    bash ~/.scripts/screenshot.sh full
+super + shift + s
     bash ~/.scripts/screenshot.sh area
 
 # focus
