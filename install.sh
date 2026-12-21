@@ -1,6 +1,11 @@
 #!/bin/bash
 set -euo pipefail
 
+if [ "$EUID" -eq 0 ]; then
+    echo "Run without sudo: ./install.sh"
+    exit 1
+fi
+
 SCRIPT_DIR="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)"
 
 PACKAGESPACMAN=(
@@ -110,7 +115,7 @@ if [ -d "$SCRIPT_DIR/scripts" ]; then
     echo "Copy scripts..."
     rm -rf "$HOME/.scripts"
     mkdir -p "$HOME/.scripts/"
-    cp -rf -v "$SCRIPT_DIR/scripts/"* "$HOME/.scripts/"
+    cp -rf -v "$SCRIPT_DIR/scripts/." "$HOME/.scripts/"
 fi
 
 # Copy dotfiles
