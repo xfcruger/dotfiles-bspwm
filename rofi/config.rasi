@@ -19,6 +19,7 @@ configuration {
 @theme "/dev/null"
 
 * {
+    /* Colors (your bspwm palette) */
     bg:          #2a0c00;
     bg-sel:      #f44d0f;
     fg:          #f7d6c8;
