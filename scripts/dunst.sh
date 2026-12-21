@@ -41,7 +41,7 @@ case "$1" in
                 c=$(dunstctl count history 2>/dev/null)
                 [[ "$c" =~ ^[0-9]+$ ]] || c=0
                 if [ "$c" -gt 0 ]; then
-                    cur="%{F#f44d0f} $c%{F-}"
+                    cur="%{F#f44d0f}$c%{F-}"
                 else
                     cur="%{F#f44d0f}%{F-}"
                 fi
