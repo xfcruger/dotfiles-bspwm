@@ -21,6 +21,13 @@ case "$chosen" in
     "$lock")     bash ~/.scripts/lock.sh ;;
     "$shutdown") systemctl poweroff ;;
     "$reboot")   systemctl reboot ;;
-    "$suspend")  bash ~/.scripts/lock.sh & systemctl suspend ;;
+    "$suspend")
+        for dev in GPP0 GPP8 GP12 GP13 XHC0 GPP2 PTXH; do
+            grep -q "$dev.*enabled" /proc/acpi/wakeup && echo "$dev" | sudo tee /proc/acpi/wakeup >/dev/null
+        done
+        bash ~/.scripts/lock.sh &
+        sleep 0.5
+        systemctl suspend
+        ;;
     "$logout")   bspc quit ;;
 esac
