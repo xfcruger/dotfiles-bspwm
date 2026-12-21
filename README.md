@@ -5,7 +5,7 @@
 To install these dotfiles and required packages, run the following commands in your terminal:
 
 ```bash
-git clone https://github.com
+git clone https://github.com/xfcruger/dotfiles-bspwm.git
 cd dotfiles-bspwm
 chmod +x install.sh
 ./install.sh
