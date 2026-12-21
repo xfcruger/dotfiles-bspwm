@@ -23,6 +23,13 @@ To launch Fastfetch with the custom configuration, run:
 fastfetch --config ~/.config/fastfetch/fastfetch.jsonc
 ```
 
+## Polybar & Custom Menus
+- **Left-click on `/` (`filesystem`)** — Open custom Rofi file manager (`filemanager.sh`)
+- **Middle-click on `VOL` (`pulseaudio`)** — Toggle centered floating `cava` audio visualizer (`cava.sh`)
+- **Right-click on `VOL` (`pulseaudio`)** — Open `pavucontrol`
+- **Left-click on `CPU` / `RAM`** — Open top CPU/RAM processes menu in Rofi (`cpumenu.sh` / `rammenu.sh`)
+- **Right-click on `CPU` / `RAM`** — Open `btop`
+
 ---
 
 # Keybinds
@@ -31,10 +38,11 @@ fastfetch --config ~/.config/fastfetch/fastfetch.jsonc
 - `Super + Return` — Open Kitty (terminal)
 - `Super + D` — Open Rofi (application launcher)
 - `Super + B` — Open Firefox (browser)
-- `Super + E` — Open Yazi (file manager)
+- `Super + E` — Open custom Rofi File Manager (`filemanager.sh`)
 - `Super + Escape` — Open Btop (system monitor)
 
 ## Window Management
+- `Alt + Tab` — Open Rofi Window Switcher (`windowswitch.sh`)
 - `Super + Q` — Close focused window
 - `Super + {T, F, S}` — Change window state (`Tiled`, `Fullscreen`, or `Floating`)
 - `Super + Shift + T` — Change window state to `Pseudo Tiled`
@@ -73,12 +81,12 @@ fastfetch --config ~/.config/fastfetch/fastfetch.jsonc
 ## Installed via `pacman`:
 - **bspwm** — X11 window manager
 - **sxhkd** — Simple X hotkey daemon
-- **rofi** — Application launcher and custom menus
+- **rofi** — Application launcher, custom file manager, and system menus
 - **polybar** — Customizable status bar
 - **dunst** — Notification daemon
 - **kitty** — Fast, GPU-accelerated terminal emulator
 - **fish** — User-friendly command line shell
-- **yazi** — Blazing fast terminal file manager
+- **cava** & **iniparser** — Console-based audio visualizer
 - **btop** — Resource monitor
 - **firefox** — Web browser
 - **ttf-jetbrains-mono-nerd** — Patched Nerd Font with icons
@@ -87,6 +95,7 @@ fastfetch --config ~/.config/fastfetch/fastfetch.jsonc
 - **clipmenu** & **xclip** — Clipboard manager and X11 clipboard utility
 - **fastfetch** — System information tool
 - **pavucontrol** & **libnotify** — Audio volume control and desktop notification library
+- **libarchive** & **file** — Archive handling (`bsdtar`) and MIME type detection for the Rofi file manager
 - **xorg-server**, **xorg-xinit**, **xorg-xrandr**, **xorg-xset**, **xorg-xsetroot** — Xorg display server and utilities
 - **base-devel** & **git** — Basic tools for building Arch Linux packages
 - **ly** — Lightweight TUI display manager
