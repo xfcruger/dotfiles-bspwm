@@ -58,6 +58,6 @@ i3lock \
   --wrong-color="$WRONG" \
   --verif-text="Checking..." \
   --wrong-text="Wrong password!" \
-  --noinput-text="Empty" \
+  --noinput-text="" \
   --keylayout 1 \
   --layout-color="$TEXT"
