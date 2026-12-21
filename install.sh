@@ -116,7 +116,6 @@ rm -rf \
     "$HOME/.config/sxhkd" \
     "$HOME/.config/fastfetch" \
     "$HOME/.config/yazi" \
-    "$HOME/.config/btop"
 
 cp -rf -v \
     "$SCRIPT_DIR/bspwm" \
@@ -128,7 +127,6 @@ cp -rf -v \
     "$SCRIPT_DIR/sxhkd" \
     "$SCRIPT_DIR/fastfetch" \
     "$SCRIPT_DIR/yazi" \
-    "$SCRIPT_DIR/btop" \
     "$HOME/.config/"
 
 # Set permissions
