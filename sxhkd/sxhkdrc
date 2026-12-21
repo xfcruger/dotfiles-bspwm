@@ -8,7 +8,7 @@ super + b
     firefox
 
 super + e
-    kitty -e yazi
+    bash ~/.scripts/filemanager.sh
 
 super + Escape
     kitty -e btop
