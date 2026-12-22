@@ -128,7 +128,6 @@ CONFIG_DIRS=(
     "rofi"
     "sxhkd"
     "fastfetch"
-    "cava"
 )
 
 for dir in "${CONFIG_DIRS[@]}"; do
