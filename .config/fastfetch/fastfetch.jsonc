@@ -44,12 +44,12 @@
         },
         {
             "type": "packages",
-            "key": "     Packages",
+            "key": "   Packages",
             "keyColor": "#f44d0f"
         },
         {
             "type": "display",
-            "key": "     Display",
+            "key": "   Display",
             "keyColor": "#f44d0f"
         },
         {
@@ -92,12 +92,12 @@
         },
         {
             "type": "gpu",
-            "key": "     GPU",
+            "key": "   GPU",
             "keyColor": "#f44d0f"
         },
         {
             "type": "custom",
-            "key": "     Driver",
+            "key": "   Driver",
             "keyColor": "#f44d0f",
             "format": "nvidia (proprietary)"
         },
@@ -108,7 +108,7 @@
         },
         {
             "type": "osage",
-            "key": "     OS Age",
+            "key": "   OS Age",
             "keyColor": "#f44d0f"
         },
         {
