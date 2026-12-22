@@ -8,7 +8,10 @@ super + b
     firefox
 
 super + e
-    bash ~/.scripts/filemanager.sh
+    bash ~/.scripts/menu/filemanagermenu.sh
+
+alt + Tab
+    bash ~/.scripts/menu/windowmenu.sh
 
 super + Escape
     kitty -e btop
@@ -20,37 +23,37 @@ super + r
     pkill -USR1 -x sxhkd; pkill -x dunst 2>/dev/null; bspc wm -r
 
 super + l
-    bash ~/.scripts/lock.sh
+    bash ~/.scripts/system/lock.sh
 
 super + x
-    bash ~/.scripts/powermenu.sh
+    bash ~/.scripts/menu/powermenu.sh
 
 super + shift + q
-    pkill -x clipmenud 2>/dev/null; bspc quit
+    bspc quit
 
 Print
-    bash ~/.scripts/screenshot.sh full
+    bash ~/.scripts/system/screenshot.sh full
 
 shift + Print
-    bash ~/.scripts/screenshot.sh area
+    bash ~/.scripts/system/screenshot.sh area
 
 super + shift + d
-    bash ~/.scripts/screenshot.sh full
+    bash ~/.scripts/system/screenshot.sh full
 
 super + shift + s
-    bash ~/.scripts/screenshot.sh area
+    bash ~/.scripts/system/screenshot.sh area
 
 super + n
-    bash ~/.scripts/dunst.sh pop
+    bash ~/.scripts/system/dunst.sh pop
 
 super + shift + n
-    bash ~/.scripts/dunst.sh clear
+    bash ~/.scripts/system/dunst.sh clear
 
 super + shift + c
-    bash ~/.scripts/cpumenu.sh
+    bash ~/.scripts/menu/cpumenu.sh
 
 super + shift + r
-    bash ~/.scripts/rammenu.sh
+    bash ~/.scripts/menu/rammenu.sh
 
 XF86AudioRaiseVolume
     wpctl set-volume -l 1.0 @DEFAULT_AUDIO_SINK@ 5%+
