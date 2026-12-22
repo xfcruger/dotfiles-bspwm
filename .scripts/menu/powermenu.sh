@@ -20,15 +20,15 @@ chosen=$(printf "%s\n%s\n%s\n%s\n%s\n" "$lock" "$shutdown" "$reboot" "$suspend" 
          ')
 
 case "$chosen" in
-    "$lock")     bash ~/.scripts/lock.sh ;;
+    "$lock")     bash ~/.scripts/system/lock.sh ;;
     "$shutdown") systemctl poweroff ;;
     "$reboot")   systemctl reboot ;;
     "$suspend")
         for dev in GPP0 GPP8 GP12 GP13 XHC0 GPP2 PTXH; do
             grep -qE "^${dev}[[:space:]].*enabled" /proc/acpi/wakeup && echo "$dev" | sudo tee /proc/acpi/wakeup >/dev/null
         done
-        bash ~/.scripts/lock.sh &
+        bash ~/.scripts/system/lock.sh &
         systemctl suspend
         ;;
-    "$logout")   pkill -x clipmenud 2>/dev/null; bspc quit ;;
+    "$logout")   bspc quit ;;
 esac
