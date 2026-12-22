@@ -86,7 +86,6 @@ fastfetch --config ~/.config/fastfetch/fastfetch.jsonc
 - **dunst** — Notification daemon
 - **kitty** — Fast, GPU-accelerated terminal emulator
 - **fish** — User-friendly command line shell
-- **cava** & **iniparser** — Console-based audio visualizer
 - **btop** — Resource monitor
 - **firefox** — Web browser
 - **ttf-jetbrains-mono-nerd** — Patched Nerd Font with icons
