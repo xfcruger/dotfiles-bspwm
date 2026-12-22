@@ -30,5 +30,5 @@ xset r rate 250 40 &
 xsetroot -cursor_name left_ptr &
 feh --no-fehbg --bg-fill "$HOME/.wallpapers/wall.jpg" &
 
-"$HOME/.scripts/picom.sh" &
-"$HOME/.scripts/polybar.sh" &
+"$HOME/.scripts/wrapper/picom.sh" &
+"$HOME/.scripts/wrapper/polybar.sh" &
