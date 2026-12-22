@@ -8,6 +8,11 @@ fi
 
 SCRIPT_DIR="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)"
 
+sudo -v
+while true; do sudo -n true || exit 0; sleep 60; kill -0 "$$" || exit 0; done 2>/dev/null &
+SUDO_PID=$!
+trap 'kill "$SUDO_PID" 2>/dev/null || true' EXIT
+
 PACKAGESPACMAN=(
     "bspwm"
     "sxhkd"
@@ -98,12 +103,13 @@ if [ -f "$SCRIPT_DIR/wall.jpg" ]; then
     echo "Copy wallpaper..."
     rm -rf "$HOME/.wallpapers"
     mkdir -p "$HOME/.wallpapers/"
-    cp -rf -v "$SCRIPT_DIR/wall.jpg" "$HOME/.wallpapers/"
+    cp -f -v "$SCRIPT_DIR/wall.jpg" "$HOME/.wallpapers/"
 fi
 
 # Copy fish config
 if [ -d "$SCRIPT_DIR/.config/cachyos-fish-config" ]; then
     echo "Copy fish config..."
+    sudo rm -rf /usr/share/cachyos-fish-config
     sudo cp -rf -v "$SCRIPT_DIR/.config/cachyos-fish-config" /usr/share/
 fi
 
@@ -146,6 +152,18 @@ echo "Configure wakeup permissions..."
 echo "$USER ALL=(ALL) NOPASSWD: /usr/bin/tee /proc/acpi/wakeup" | sudo tee /etc/sudoers.d/wakeup >/dev/null
 sudo chmod 440 /etc/sudoers.d/wakeup
 
+# Configure X11 IgnoreABI for NVIDIA (needed for xorg-server 26.1+)
+if command -v nvidia-smi >/dev/null 2>&1 || grep -qi "nvidia" /proc/bus/pci/devices 2>/dev/null || lspci 2>/dev/null | grep -qi "nvidia"; then
+    echo "Configure X11 IgnoreABI for NVIDIA..."
+    sudo mkdir -p /etc/X11/xorg.conf.d
+    cat << 'EOF' | sudo tee /etc/X11/xorg.conf.d/10-nvidia-ignoreabi.conf >/dev/null
+Section "ServerFlags"
+    Option "IgnoreABI" "true"
+EndSection
+EOF
+    sudo chmod 644 /etc/X11/xorg.conf.d/10-nvidia-ignoreabi.conf
+fi
+
 # Set default shell to fish
 if command -v fish >/dev/null 2>&1 && [[ "$SHELL" != *"fish" ]]; then
     echo "Set fish as default shell..."
@@ -160,8 +178,8 @@ sudo systemctl enable ly@tty2.service || true
 echo "✓ All set!"
 
 if pgrep -x bspwm >/dev/null 2>&1; then
-    bspc wm -r || true
-    sleep 0.3
+    bspc wm -r >/dev/null 2>&1 &
+    sleep 0.5
     dunstify -t 2500 -h string:x-dunst-stack-tag:system-notify -h int:transient:1 -a "Install Script" "✓ All set!" 2>/dev/null || true
 else
     echo "-> Run 'sudo reboot' to start your desktop environment."
