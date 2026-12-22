@@ -23,7 +23,6 @@ PACKAGESPACMAN=(
     "maim"
     "slop"
     "feh"
-    "clipmenu"
     "xclip"
     "fastfetch"
     "pavucontrol"
