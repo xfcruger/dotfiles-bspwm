@@ -84,7 +84,7 @@ actions_menu() {
                 dir="$t"
                 return
             fi
-            bash "$HOME/.scripts/openfile.sh" "$t"
+            bash "$HOME/.scripts/menu/openhelpermenu.sh" "$t"
             exit 0 ;;
         *"Duplicate"*)
             dup="$(dirname "$t")/${name}_copy"
