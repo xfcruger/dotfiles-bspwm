@@ -24,8 +24,7 @@ fastfetch --config ~/.config/fastfetch/fastfetch.jsonc
 ```
 
 ## Polybar & Custom Menus
-- **Left-click on `/` (`filesystem`)** — Open custom Rofi file manager (`filemanager.sh`)
-- **Middle-click on `VOL` (`pulseaudio`)** — Toggle centered floating `cava` audio visualizer (`cava.sh`)
+- **Left-click on `/` (`filesystem`)** — Open custom Rofi file manager (`filemanagermenu.sh`)
 - **Right-click on `VOL` (`pulseaudio`)** — Open `pavucontrol`
 - **Left-click on `CPU` / `RAM`** — Open top CPU/RAM processes menu in Rofi (`cpumenu.sh` / `rammenu.sh`)
 - **Right-click on `CPU` / `RAM`** — Open `btop`
@@ -38,11 +37,11 @@ fastfetch --config ~/.config/fastfetch/fastfetch.jsonc
 - `Super + Return` — Open Kitty (terminal)
 - `Super + D` — Open Rofi (application launcher)
 - `Super + B` — Open Firefox (browser)
-- `Super + E` — Open custom Rofi File Manager (`filemanager.sh`)
+- `Super + E` — Open custom Rofi File Manager (`filemanagermenu.sh`)
 - `Super + Escape` — Open Btop (system monitor)
 
 ## Window Management
-- `Alt + Tab` — Open Rofi Window Switcher (`windowswitch.sh`)
+- `Alt + Tab` — Open Rofi Window Switcher (`windowmenu.sh`)
 - `Super + Q` — Close focused window
 - `Super + {T, F, S}` — Change window state (`Tiled`, `Fullscreen`, or `Floating`)
 - `Super + Shift + T` — Change window state to `Pseudo Tiled`
@@ -66,7 +65,7 @@ fastfetch --config ~/.config/fastfetch/fastfetch.jsonc
 - `XF86AudioLowerVolume` — Decrease volume by 5%
 - `XF86AudioMute` — Mute/unmute default audio device
 
-## Clipboard, Notifications & Screenshots
+## Notifications & Screenshots
 - `Super + N` — Pop last notification from history (`dunst`)
 - `Super + Shift + N` — Close all notifications and clear history
 - `Print` / `Super + Shift + D` — Capture full screen and copy to clipboard
@@ -89,6 +88,7 @@ fastfetch --config ~/.config/fastfetch/fastfetch.jsonc
 - **ttf-jetbrains-mono-nerd** — Patched Nerd Font with icons
 - **maim** & **slop** — Command-line screenshot and region selection utilities
 - **feh** — Lightweight image viewer and wallpaper setter
+- **xclip** — X11 clipboard utility
 - **fastfetch** — System information tool
 - **pavucontrol** & **libnotify** — Audio volume control and desktop notification library
 - **libarchive** & **file** — Archive handling (`bsdtar`) and MIME type detection for the Rofi file manager
