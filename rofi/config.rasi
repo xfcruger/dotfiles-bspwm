@@ -17,15 +17,9 @@ configuration {
 }
 
 @theme "/dev/null"
+@import "colors.rasi"
 
 * {
-    /* Colors (your bspwm palette) */
-    bg:          #2a0c00;
-    bg-sel:      #f44d0f;
-    fg:          #f7d6c8;
-    fg-sel:      #2a0c00;
-    accent:      #f44d0f;
-
     background-color: transparent;
     text-color:       @fg;
 }
@@ -59,7 +53,7 @@ prompt {
 entry {
     text-color:        @accent;
     placeholder:       "Search...";
-    placeholder-color: #f44d0f80;
+    placeholder-color: @placeholder;
 }
 
 listview {
