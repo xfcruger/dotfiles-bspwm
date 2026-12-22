@@ -102,17 +102,17 @@ if [ -f "$SCRIPT_DIR/wall.jpg" ]; then
 fi
 
 # Copy fish config
-if [ -d "$SCRIPT_DIR/cachyos-fish-config" ]; then
+if [ -d "$SCRIPT_DIR/.config/cachyos-fish-config" ]; then
     echo "Copy fish config..."
-    sudo cp -rf -v "$SCRIPT_DIR/cachyos-fish-config" /usr/share/
+    sudo cp -rf -v "$SCRIPT_DIR/.config/cachyos-fish-config" /usr/share/
 fi
 
 # Copy scripts
-if [ -d "$SCRIPT_DIR/scripts" ]; then
+if [ -d "$SCRIPT_DIR/.scripts" ]; then
     echo "Copy scripts..."
     rm -rf "$HOME/.scripts"
     mkdir -p "$HOME/.scripts/"
-    cp -rf -v "$SCRIPT_DIR/scripts/." "$HOME/.scripts/"
+    cp -rf -v "$SCRIPT_DIR/.scripts/." "$HOME/.scripts/"
 fi
 
 # Copy dotfiles
@@ -130,16 +130,16 @@ CONFIG_DIRS=(
 )
 
 for dir in "${CONFIG_DIRS[@]}"; do
-    if [ -d "$SCRIPT_DIR/$dir" ]; then
+    if [ -d "$SCRIPT_DIR/.config/$dir" ]; then
         rm -rf "$HOME/.config/$dir"
-        cp -rf -v "$SCRIPT_DIR/$dir" "$HOME/.config/"
+        cp -rf -v "$SCRIPT_DIR/.config/$dir" "$HOME/.config/"
     fi
 done
 
 # Set permissions
 echo "Set +x permissions..."
 [ -f "$HOME/.config/bspwm/bspwmrc" ] && chmod -v +x "$HOME/.config/bspwm/bspwmrc"
-[ -d "$HOME/.scripts" ] && find "$HOME/.scripts" -maxdepth 1 -type f -name "*.sh" -exec chmod -v +x {} +
+[ -d "$HOME/.scripts" ] && find "$HOME/.scripts" -maxdepth 2 -type f -name "*.sh" -exec chmod -v +x {} +
 
 # Allow wakeup toggle without password for suspend
 echo "Configure wakeup permissions..."
