@@ -5,7 +5,6 @@ dbus-update-activation-environment --systemd DISPLAY XAUTHORITY
 pgrep -x sxhkd >/dev/null || sxhkd >/dev/null 2>&1 &
 pgrep -x dunst >/dev/null || dunst >/dev/null 2>&1 &
 pgrep -x devmon >/dev/null || devmon >/dev/null 2>&1 &
-pgrep -x clipmenud >/dev/null || clipmenud >/dev/null 2>&1 &
 
 bspc monitor -d 1 2 3 4 5 6 7 8 9 10
 
