@@ -25,7 +25,6 @@ bspc config focused_border_color  "#ab1c0a"
 
 bspc rule -r "*"
 bspc rule -a Pavucontrol state=floating
-bspc rule -a cava-viz state=floating rectangle=820x320+550+380
 
 setxkbmap -layout "us,ru" -option "grp:alt_shift_toggle" &
 xset r rate 250 40 &
