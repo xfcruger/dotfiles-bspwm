@@ -67,8 +67,6 @@ fastfetch --config ~/.config/fastfetch/fastfetch.jsonc
 - `XF86AudioMute` — Mute/unmute default audio device
 
 ## Clipboard, Notifications & Screenshots
-- `Super + V` — Open clipboard history (`clipmenu`)
-- `Super + Shift + V` — Clear clipboard history
 - `Super + N` — Pop last notification from history (`dunst`)
 - `Super + Shift + N` — Close all notifications and clear history
 - `Print` / `Super + Shift + D` — Capture full screen and copy to clipboard
@@ -91,7 +89,6 @@ fastfetch --config ~/.config/fastfetch/fastfetch.jsonc
 - **ttf-jetbrains-mono-nerd** — Patched Nerd Font with icons
 - **maim** & **slop** — Command-line screenshot and region selection utilities
 - **feh** — Lightweight image viewer and wallpaper setter
-- **clipmenu** & **xclip** — Clipboard manager and X11 clipboard utility
 - **fastfetch** — System information tool
 - **pavucontrol** & **libnotify** — Audio volume control and desktop notification library
 - **libarchive** & **file** — Archive handling (`bsdtar`) and MIME type detection for the Rofi file manager
