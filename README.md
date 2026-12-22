@@ -100,3 +100,7 @@ chmod +x install.sh
 
 # Wallpaper Preview
 ![Wallpaper](wall.jpg)
+
+## License
+
+Distributed under the [MIT License](LICENSE). See `LICENSE` for more information.
