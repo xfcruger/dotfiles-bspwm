@@ -29,37 +29,37 @@
         },
         {
             "type": "host",
-            "key": "    Chassis",
+            "key": "   Chassis",
             "keyColor": "#f44d0f"
         },
         {
             "type": "os",
-            "key": "  OS",
+            "key": "   OS",
             "keyColor": "#f44d0f"
         },
         {
             "type": "kernel",
-            "key": "  Kernel",
+            "key": "   Kernel",
             "keyColor": "#f44d0f"
         },
         {
             "type": "packages",
-            "key": "    Packages",
+            "key": "     Packages",
             "keyColor": "#f44d0f"
         },
         {
             "type": "display",
-            "key": "    Display",
+            "key": "     Display",
             "keyColor": "#f44d0f"
         },
         {
             "type": "terminal",
-            "key": "  Terminal",
+            "key": "   Terminal",
             "keyColor": "#f44d0f"
         },
         {
             "type": "wm",
-            "key": "  WM",
+            "key": "   WM",
             "keyColor": "#f44d0f"
         },
         {
@@ -73,7 +73,7 @@
         },
         {
             "type": "title",
-            "key": "  User",
+            "key": "   User",
             "keyColor": "#f44d0f",
             "color": {
                 "user": "#f44d0f",
@@ -87,33 +87,33 @@
         },
         {
             "type": "cpu",
-            "key": "  CPU",
+            "key": "   CPU",
             "keyColor": "#f44d0f"
         },
         {
             "type": "gpu",
-            "key": "    GPU",
+            "key": "     GPU",
             "keyColor": "#f44d0f"
         },
         {
             "type": "custom",
-            "key": "    Driver",
+            "key": "     Driver",
             "keyColor": "#f44d0f",
             "format": "nvidia (proprietary)"
         },
         {
             "type": "memory",
-            "key": "  Memory",
+            "key": "   Memory",
             "keyColor": "#f44d0f"
         },
         {
             "type": "osage",
-            "key": "    OS Age",
+            "key": "     OS Age",
             "keyColor": "#f44d0f"
         },
         {
             "type": "uptime",
-            "key": "  Uptime",
+            "key": "   Uptime",
             "keyColor": "#f44d0f"
         },
         {
