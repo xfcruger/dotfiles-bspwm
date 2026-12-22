@@ -22,8 +22,6 @@ PACKAGESPACMAN=(
     "ttf-jetbrains-mono-nerd"
     "maim"
     "slop"
-    "cava"
-    "iniparser"
     "feh"
     "clipmenu"
     "xclip"
