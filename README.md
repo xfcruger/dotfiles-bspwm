@@ -15,14 +15,6 @@ chmod +x install.sh
 
 ---
 
-# Usage
-
-## Fastfetch
-To launch Fastfetch with the custom configuration, run:
-```bash
-fastfetch --config ~/.config/fastfetch/fastfetch.jsonc
-```
-
 ## Polybar & Custom Menus
 - **Left-click on `/` (`filesystem`)** — Open custom Rofi file manager (`filemanagermenu.sh`)
 - **Right-click on `VOL` (`pulseaudio`)** — Open `pavucontrol`
