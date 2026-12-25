@@ -27,7 +27,7 @@
     horizontal_padding = 16
     text_icon_padding = 12
     frame_width = 2
-    frame_color = "#ab1c0a"
+    frame_color = "#414141"
     separator_height = 2
     separator_color = frame
     corner_radius = 0
