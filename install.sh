@@ -23,7 +23,6 @@ PACKAGESPACMAN=(
     "dunst"
     "kitty"
     "fish"
-    "firefox"
     "ttf-jetbrains-mono-nerd"
     "maim"
     "slop"
