@@ -2,29 +2,44 @@
 
 pgrep -x i3lock >/dev/null && exit 0
 
-BG="2a0c00cc"
-RING="ab1c0aff"
-ACCENT="f44d0fff"
-TEXT="f7d6c8ff"
-WRONG="ff2a1aff"
+BG="020202cc"
+RING="414141ff"
+ACCENT="ffffffff"
+TEXT="fefefeff"
+MUTED="8a8a8aff"
+WRONG="cf6679ff"
 CLEAR="00000000"
 
 was_paused=$(dunstctl is-paused 2>/dev/null)
 [ "$was_paused" = "false" ] && dunstctl set-paused true 2>/dev/null
 
+was_playing=0
+if command -v playerctl >/dev/null 2>&1 && [ "$(playerctl status 2>/dev/null)" = "Playing" ]; then
+    playerctl pause 2>/dev/null
+    was_playing=1
+fi
+
+prev_group=""
+if command -v xkblayout-state >/dev/null 2>&1; then
+    prev_group=$(xkblayout-state print "%c" 2>/dev/null)
+    xkblayout-state set 0 2>/dev/null
+fi
+
 cleanup() {
+    [ -n "$prev_group" ] && command -v xkblayout-state >/dev/null 2>&1 && xkblayout-state set "$prev_group" 2>/dev/null
+    [ "$was_playing" -eq 1 ] && command -v playerctl >/dev/null 2>&1 && playerctl play 2>/dev/null
     [ "$was_paused" = "false" ] && dunstctl set-paused false 2>/dev/null
 }
 trap cleanup EXIT INT TERM
 
 i3lock \
   --nofork \
-  --blur 6 \
+  --blur 8 \
   --clock \
   --force-clock \
   --indicator \
   --radius=130 \
-  --ring-width=8 \
+  --ring-width=6 \
   --time-str="%H:%M:%S" \
   --date-str="%Y-%m-%d" \
   --time-font="JetBrainsMono Nerd Font" \
@@ -53,11 +68,11 @@ i3lock \
   --insidewrong-color="$BG" \
   --ringwrong-color="$WRONG" \
   --time-color="$ACCENT" \
-  --date-color="$TEXT" \
+  --date-color="$MUTED" \
   --verif-color="$TEXT" \
   --wrong-color="$WRONG" \
   --verif-text="Checking..." \
   --wrong-text="Wrong password!" \
   --noinput-text="" \
   --keylayout 1 \
-  --layout-color="$TEXT"
+  --layout-color="$MUTED"
