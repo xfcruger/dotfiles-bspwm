@@ -18,6 +18,16 @@ if [ "$EUID" -eq 0 ]; then
     exit 1
 fi
 
+SCRIPT_DIR="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)"
+
+case "$SCRIPT_DIR" in
+    "$HOME/.config"*|"$HOME/.scripts"*|"$HOME/.wallpapers"*)
+        err "Do not clone or run install.sh inside ~/.config, ~/.scripts, or ~/.wallpapers!"
+        err "Clone into ~/dotfiles-bspwm instead."
+        exit 1
+        ;;
+esac
+
 info "Checking free disk space..."
 AVAIL_MB=$(df -Pm / | awk 'NR==2 {print $4}')
 if [ "$AVAIL_MB" -lt 3000 ]; then
@@ -33,8 +43,6 @@ if ! ping -c 1 -W 2 "$CHECK_HOST" >/dev/null 2>&1 && ! ping -c 1 -W 2 1.1.1.1 >/
     exit 1
 fi
 ok "Internet connection is active"
-
-SCRIPT_DIR="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)"
 
 sudo -v
 while true; do sudo -n true || exit 0; sleep 60; kill -0 "$$" || exit 0; done 2>/dev/null &
@@ -128,7 +136,7 @@ fi
 
 # Paru Batch Install
 info "Installing AUR packages..."
-if paru -S --noconfirm --needed "${PACKAGESPARU[@]}"; then
+if paru -S --noconfirm --skipreview --needed "${PACKAGESPARU[@]}"; then
     ok "AUR packages installed"
 else
     warn "Some AUR packages failed to install, continuing..."
@@ -216,17 +224,41 @@ echo "$USER ALL=(ALL) NOPASSWD: /usr/bin/tee /proc/acpi/wakeup" | sudo tee /etc/
 sudo chmod 440 /etc/sudoers.d/wakeup
 ok "Wakeup sudoers configured"
 
-# Configure X11 IgnoreABI for NVIDIA (needed for xorg-server 26.1+)
+# Configure X11 IgnoreABI & Performance for NVIDIA
 if command -v nvidia-smi >/dev/null 2>&1 || grep -qi "nvidia" /proc/bus/pci/devices 2>/dev/null || lspci 2>/dev/null | grep -qi "nvidia"; then
-    info "Configuring X11 IgnoreABI for NVIDIA..."
+    info "Configuring X11 for NVIDIA (20-nvidia.conf)..."
     sudo mkdir -p /etc/X11/xorg.conf.d
-    cat << 'EOF' | sudo tee /etc/X11/xorg.conf.d/10-nvidia-ignoreabi.conf >/dev/null
+    sudo rm -f /etc/X11/xorg.conf.d/10-nvidia-ignoreabi.conf
+    cat << 'EOF' | sudo tee /etc/X11/xorg.conf.d/20-nvidia.conf >/dev/null
 Section "ServerFlags"
     Option "IgnoreABI" "true"
 EndSection
+
+Section "Device"
+    Identifier     "NVIDIA Card"
+    Driver         "nvidia"
+    VendorName     "NVIDIA Corporation"
+    Option         "NoLogo" "true"
+    Option         "TripleBuffer" "false"
+    Option         "Coolbits" "28"
+    Option         "RegistryDwords" "PowerMizerEnable=0x1; PerfLevelSrc=0x2222; PowerMizerDefault=0x1; PowerMizerDefaultAC=0x1"
+    Option         "GLShaderDiskCache" "true"
+    Option         "DamageEvents" "true"
+EndSection
+
+Section "Screen"
+    Identifier     "Screen0"
+    Device         "NVIDIA Card"
+    DefaultDepth    24
+    Option         "AllowIndirectGLXProtocol" "off"
+    Option         "metamodes" "nvidia-auto-select +0+0 {ForceCompositionPipeline=On}"
+    SubSection     "Display"
+        Depth       24
+    EndSubSection
+EndSection
 EOF
-    sudo chmod 644 /etc/X11/xorg.conf.d/10-nvidia-ignoreabi.conf
-    ok "X11 IgnoreABI configured"
+    sudo chmod 644 /etc/X11/xorg.conf.d/20-nvidia.conf
+    ok "NVIDIA X11 config installed (20-nvidia.conf)"
 fi
 
 # Limit journald logs & enable automatic paccache cleanup
