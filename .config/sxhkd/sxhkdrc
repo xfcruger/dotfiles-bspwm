@@ -1,5 +1,5 @@
 super + Return
-    kitty
+    kitty -1
 
 super + d
     rofi -show drun
