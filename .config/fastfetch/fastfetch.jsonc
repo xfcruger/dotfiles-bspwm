@@ -3,8 +3,8 @@
     "logo": {
         "type": "small",
         "color": {
-            "1": "#f44d0f",
-            "2": "#ab1c0a"
+            "1": "#ffffff",
+            "2": "#8a8a8a"
         },
         "padding": {
             "top": 1,
@@ -15,110 +15,110 @@
     "display": {
         "separator": " : ",
         "color": {
-            "keys": "#f44d0f",
-            "title": "#f44d0f",
-            "separator": "#ab1c0a",
-            "output": "#f7d6c8"
+            "keys": "#ffffff",
+            "title": "#ffffff",
+            "separator": "#8a8a8a",
+            "output": "#fefefe"
         }
     },
     "modules": [
         "break",
         {
             "type": "custom",
-            "format": "\u001b[38;2;171;28;10m┌──────────────────────────────────────────┐"
+            "format": "\u001b[38;2;138;138;138m┌──────────────────────────────────────────┐"
         },
         {
             "type": "host",
             "key": "   Chassis",
-            "keyColor": "#f44d0f"
+            "keyColor": "#ffffff"
         },
         {
             "type": "os",
             "key": "   OS",
-            "keyColor": "#f44d0f"
+            "keyColor": "#ffffff"
         },
         {
             "type": "kernel",
             "key": "   Kernel",
-            "keyColor": "#f44d0f"
+            "keyColor": "#ffffff"
         },
         {
             "type": "packages",
             "key": "   Packages",
-            "keyColor": "#f44d0f"
+            "keyColor": "#ffffff"
         },
         {
             "type": "display",
             "key": "   Display",
-            "keyColor": "#f44d0f"
+            "keyColor": "#ffffff"
         },
         {
             "type": "terminal",
             "key": "   Terminal",
-            "keyColor": "#f44d0f"
+            "keyColor": "#ffffff"
         },
         {
             "type": "wm",
             "key": "   WM",
-            "keyColor": "#f44d0f"
+            "keyColor": "#ffffff"
         },
         {
             "type": "custom",
-            "format": "\u001b[38;2;171;28;10m└──────────────────────────────────────────┘"
+            "format": "\u001b[38;2;138;138;138m└──────────────────────────────────────────┘"
         },
         "break",
         {
             "type": "custom",
-            "format": "\u001b[38;2;171;28;10m┌──────────────────────────────────────────┐"
+            "format": "\u001b[38;2;138;138;138m┌──────────────────────────────────────────┐"
         },
         {
             "type": "title",
             "key": "   User",
-            "keyColor": "#f44d0f",
+            "keyColor": "#ffffff",
             "color": {
-                "user": "#f44d0f",
-                "at": "#ab1c0a",
-                "host": "#f7d6c8"
+                "user": "#ffffff",
+                "at": "#8a8a8a",
+                "host": "#fefefe"
             }
         },
         {
             "type": "custom",
-            "format": "\u001b[38;2;171;28;10m├──────────────────────────────────────────┤"
+            "format": "\u001b[38;2;138;138;138m├──────────────────────────────────────────┤"
         },
         {
             "type": "cpu",
             "key": "   CPU",
-            "keyColor": "#f44d0f"
+            "keyColor": "#ffffff"
         },
         {
             "type": "gpu",
             "key": "   GPU",
-            "keyColor": "#f44d0f"
+            "keyColor": "#ffffff"
         },
         {
             "type": "custom",
             "key": "   Driver",
-            "keyColor": "#f44d0f",
+            "keyColor": "#ffffff",
             "format": "nvidia (proprietary)"
         },
         {
             "type": "memory",
             "key": "   Memory",
-            "keyColor": "#f44d0f"
+            "keyColor": "#ffffff"
         },
         {
             "type": "osage",
             "key": "   OS Age",
-            "keyColor": "#f44d0f"
+            "keyColor": "#ffffff"
         },
         {
             "type": "uptime",
             "key": "   Uptime",
-            "keyColor": "#f44d0f"
+            "keyColor": "#ffffff"
         },
         {
             "type": "custom",
-            "format": "\u001b[38;2;171;28;10m└──────────────────────────────────────────┘"
+            "format": "\u001b[38;2;138;138;138m└──────────────────────────────────────────┘"
         },
         "break",
         {
