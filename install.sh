@@ -1,8 +1,19 @@
 #!/bin/bash
 set -euo pipefail
 
+C_RST='\033[0m'
+C_INFO='\033[1;34m'
+C_OK='\033[1;32m'
+C_WARN='\033[1;33m'
+C_ERR='\033[1;31m'
+
+info() { printf "${C_INFO}[INFO]${C_RST} %s\n" "$1"; }
+ok()   { printf "${C_OK}[OK]${C_RST}   %s\n" "$1"; }
+warn() { printf "${C_WARN}[WARN]${C_RST} %s\n" "$1"; }
+err()  { printf "${C_ERR}[ERR]${C_RST}  %s\n" "$1" >&2; }
+
 if [ "$EUID" -eq 0 ]; then
-    echo "Run without sudo: ./install.sh"
+    err "Run without sudo: ./install.sh"
     exit 1
 fi
 
@@ -32,6 +43,8 @@ PACKAGESPACMAN=(
     "pavucontrol"
     "libarchive"
     "file"
+    "pacman-contrib"
+    "xdg-user-dirs"
     "xorg-xset"
     "xorg-xsetroot"
     "xorg-xrandr"
@@ -48,80 +61,86 @@ PACKAGESPARU=(
     "udevil"
 )
 
-# Pacman Update
-echo "Update pacman..."
+# Optimize pacman (Color & ParallelDownloads = 10)
+info "Optimizing pacman..."
+sudo sed -i 's/^#Color/Color/' /etc/pacman.conf
+sudo sed -i 's/^#ParallelDownloads.*/ParallelDownloads = 10/' /etc/pacman.conf
+
+# Pacman Update & Batch Install
+info "Updating system and installing pacman packages..."
 sudo pacman -Syu --noconfirm --noprogressbar --disable-download-timeout
-
-# Pacman Install
-echo "Installing utilities..."
-for package in "${PACKAGESPACMAN[@]}"; do
-    echo "Installing $package..."
-    if sudo pacman -S --noconfirm --noprogressbar --needed --disable-download-timeout "$package"; then
-        echo "✓ $package installed"
-    else
-        echo "✗ Error while installing $package"
-    fi
-done
-
-# Paru Install
-if command -v paru >/dev/null 2>&1; then
-    echo "✓ paru already installed"
+if sudo pacman -S --noconfirm --noprogressbar --needed --disable-download-timeout "${PACKAGESPACMAN[@]}"; then
+    ok "Pacman packages installed"
 else
-    echo "Paru helper needed"
-    echo "p = pacman | g = git"
-    read -r -p "Continue? (p/g): " ans
+    warn "Some pacman packages failed to install, continuing..."
+fi
 
-    if [[ "$ans" == "g" ]]; then
-        echo "Installing paru from git..."
-        rm -rf /tmp/paru-build
-        git clone https://aur.archlinux.org/paru.git /tmp/paru-build
-        (cd /tmp/paru-build && makepkg -si --noconfirm)
-        rm -rf /tmp/paru-build
-    elif [[ "$ans" == "p" ]]; then
-        echo "Installing paru from pacman..."
-        sudo pacman -S --noconfirm --noprogressbar --needed --disable-download-timeout paru
+# Paru Install (auto-fallback from pacman repo to AUR)
+if command -v paru >/dev/null 2>&1; then
+    ok "paru is already installed"
+else
+    info "Installing paru..."
+    if sudo pacman -S --noconfirm --noprogressbar --needed --disable-download-timeout paru 2>/dev/null; then
+        ok "paru installed from repository"
     else
-        echo "Invalid option: $ans"
-        exit 1
+        info "Building paru from AUR..."
+        AUR_HOST="aur.archlinux.org"
+        rm -rf /tmp/paru-build
+        if git clone "https://${AUR_HOST}/paru.git" /tmp/paru-build && (cd /tmp/paru-build && makepkg -si --noconfirm); then
+            rm -rf /tmp/paru-build
+            ok "paru built and installed"
+        else
+            rm -rf /tmp/paru-build
+            err "Failed to install paru"
+            exit 1
+        fi
     fi
 fi
 
-# Paru Packages
-echo "Installing AUR packages..."
-for package in "${PACKAGESPARU[@]}"; do
-    echo "Installing $package..."
-    if paru -S --noconfirm --needed "$package"; then
-        echo "✓ $package installed"
-    else
-        echo "✗ Error while installing $package"
-    fi
-done
+# Paru Batch Install
+info "Installing AUR packages..."
+if paru -S --noconfirm --needed "${PACKAGESPARU[@]}"; then
+    ok "AUR packages installed"
+else
+    warn "Some AUR packages failed to install, continuing..."
+fi
+
+# Ensure user directories exist
+if command -v xdg-user-dirs-update >/dev/null 2>&1; then
+    xdg-user-dirs-update
+    ok "User directories updated"
+fi
 
 # Copy wallpaper
 if [ -f "$SCRIPT_DIR/wall.jpg" ]; then
-    echo "Copy wallpaper..."
+    info "Copying wallpaper..."
     rm -rf "$HOME/.wallpapers"
     mkdir -p "$HOME/.wallpapers/"
-    cp -f -v "$SCRIPT_DIR/wall.jpg" "$HOME/.wallpapers/"
+    cp -f "$SCRIPT_DIR/wall.jpg" "$HOME/.wallpapers/"
+    ok "Wallpaper copied"
+else
+    warn "wall.jpg not found, skipping"
 fi
 
 # Copy fish config
 if [ -d "$SCRIPT_DIR/usr/share/cachyos-fish-config" ]; then
-    echo "Copy fish config..."
+    info "Copying fish config..."
     sudo rm -rf /usr/share/cachyos-fish-config
-    sudo cp -rf -v "$SCRIPT_DIR/usr/share/cachyos-fish-config" /usr/share/
+    sudo cp -rf "$SCRIPT_DIR/usr/share/cachyos-fish-config" /usr/share/
+    ok "Fish config installed"
 fi
 
 # Copy scripts
 if [ -d "$SCRIPT_DIR/.scripts" ]; then
-    echo "Copy scripts..."
+    info "Copying scripts..."
     rm -rf "$HOME/.scripts"
     mkdir -p "$HOME/.scripts/"
-    cp -rf -v "$SCRIPT_DIR/.scripts/." "$HOME/.scripts/"
+    cp -rf "$SCRIPT_DIR/.scripts/." "$HOME/.scripts/"
+    ok "Scripts copied"
 fi
 
 # Copy dotfiles
-echo "Copy dotfiles..."
+info "Copying dotfiles..."
 mkdir -p "$HOME/.config/"
 CONFIG_DIRS=(
     "bspwm"
@@ -137,23 +156,33 @@ CONFIG_DIRS=(
 for dir in "${CONFIG_DIRS[@]}"; do
     if [ -d "$SCRIPT_DIR/.config/$dir" ]; then
         rm -rf "$HOME/.config/$dir"
-        cp -rf -v "$SCRIPT_DIR/.config/$dir" "$HOME/.config/"
+        cp -rf "$SCRIPT_DIR/.config/$dir" "$HOME/.config/"
+    else
+        warn "Directory .config/$dir not found, skipping"
     fi
 done
+ok "Dotfiles copied"
+
+# Enable dark theme for GTK-3 dialogs
+mkdir -p "$HOME/.config/gtk-3.0"
+printf "[Settings]\ngtk-application-prefer-dark-theme=1\n" > "$HOME/.config/gtk-3.0/settings.ini"
+ok "GTK-3 dark theme enabled"
 
 # Set permissions
-echo "Set +x permissions..."
-[ -f "$HOME/.config/bspwm/bspwmrc" ] && chmod -v +x "$HOME/.config/bspwm/bspwmrc"
-[ -d "$HOME/.scripts" ] && find "$HOME/.scripts" -maxdepth 2 -type f -name "*.sh" -exec chmod -v +x {} +
+info "Setting executable permissions..."
+[ -f "$HOME/.config/bspwm/bspwmrc" ] && chmod +x "$HOME/.config/bspwm/bspwmrc"
+[ -d "$HOME/.scripts" ] && find "$HOME/.scripts" -maxdepth 2 -type f -name "*.sh" -exec chmod +x {} +
+ok "Permissions set"
 
 # Allow wakeup toggle without password for suspend
-echo "Configure wakeup permissions..."
+info "Configuring ACPI wakeup permissions..."
 echo "$USER ALL=(ALL) NOPASSWD: /usr/bin/tee /proc/acpi/wakeup" | sudo tee /etc/sudoers.d/wakeup >/dev/null
 sudo chmod 440 /etc/sudoers.d/wakeup
+ok "Wakeup sudoers configured"
 
 # Configure X11 IgnoreABI for NVIDIA (needed for xorg-server 26.1+)
 if command -v nvidia-smi >/dev/null 2>&1 || grep -qi "nvidia" /proc/bus/pci/devices 2>/dev/null || lspci 2>/dev/null | grep -qi "nvidia"; then
-    echo "Configure X11 IgnoreABI for NVIDIA..."
+    info "Configuring X11 IgnoreABI for NVIDIA..."
     sudo mkdir -p /etc/X11/xorg.conf.d
     cat << 'EOF' | sudo tee /etc/X11/xorg.conf.d/10-nvidia-ignoreabi.conf >/dev/null
 Section "ServerFlags"
@@ -161,25 +190,41 @@ Section "ServerFlags"
 EndSection
 EOF
     sudo chmod 644 /etc/X11/xorg.conf.d/10-nvidia-ignoreabi.conf
+    ok "X11 IgnoreABI configured"
 fi
+
+# Limit journald logs & enable automatic paccache cleanup
+info "Configuring journald limit and paccache timer..."
+sudo mkdir -p /etc/systemd/journald.conf.d
+printf "[Journal]\nSystemMaxUse=100M\n" | sudo tee /etc/systemd/journald.conf.d/size.conf >/dev/null
+sudo systemctl enable --now paccache.timer 2>/dev/null || true
+ok "System cleanup configured"
 
 # Set default shell to fish
 if command -v fish >/dev/null 2>&1 && [[ "$SHELL" != *"fish" ]]; then
-    echo "Set fish as default shell..."
-    sudo chsh -s /usr/bin/fish "$USER" || true
+    info "Setting fish as default shell..."
+    if sudo chsh -s /usr/bin/fish "$USER"; then
+        ok "Default shell changed to fish"
+    else
+        warn "Could not change default shell to fish"
+    fi
 fi
 
 # Enable ly without tty2 conflict
-echo "Enable ly..."
+info "Enabling ly display manager..."
 sudo systemctl disable getty@tty2.service 2>/dev/null || true
-sudo systemctl enable ly@tty2.service || true
+if sudo systemctl enable ly@tty2.service 2>/dev/null; then
+    ok "ly@tty2.service enabled"
+else
+    warn "Could not enable ly@tty2.service"
+fi
 
-echo "✓ All set!"
+ok "All set!"
 
 if pgrep -x bspwm >/dev/null 2>&1; then
     bspc wm -r >/dev/null 2>&1 &
     sleep 0.5
     dunstify -t 2500 -h string:x-dunst-stack-tag:system-notify -h int:transient:1 -a "Install Script" "✓ All set!" 2>/dev/null || true
 else
-    echo "-> Run 'sudo reboot' to start your desktop environment."
+    info "Run 'sudo reboot' to start your desktop environment."
 fi
