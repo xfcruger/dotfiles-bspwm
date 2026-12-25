@@ -106,10 +106,10 @@ if [ -f "$SCRIPT_DIR/wall.jpg" ]; then
 fi
 
 # Copy fish config
-if [ -d "$SCRIPT_DIR/.config/cachyos-fish-config" ]; then
+if [ -d "$SCRIPT_DIR/usr/share/cachyos-fish-config" ]; then
     echo "Copy fish config..."
     sudo rm -rf /usr/share/cachyos-fish-config
-    sudo cp -rf -v "$SCRIPT_DIR/.config/cachyos-fish-config" /usr/share/
+    sudo cp -rf -v "$SCRIPT_DIR/usr/share/cachyos-fish-config" /usr/share/
 fi
 
 # Copy scripts
