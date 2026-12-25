@@ -93,7 +93,6 @@ PACKAGESPACMAN=(
 )
 
 PACKAGESPARU=(
-    "picom-ftlabs-git"
     "i3lock-color"
     "udevil"
 )
