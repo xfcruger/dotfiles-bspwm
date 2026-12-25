@@ -5,10 +5,10 @@
 To install these dotfiles and required packages, run the following commands in your terminal:
 
 ```bash
+rm -rf dotfiles-bspwm
 git clone https://github.com/xfcruger/dotfiles-bspwm.git
 cd dotfiles-bspwm
-chmod +x install.sh
-./install.sh
+chmod +x install.sh && ./install.sh
 ```
 
 > **Note:** Intended for [CachyOS](https://cachyos.org) or other Arch-based distributions.
