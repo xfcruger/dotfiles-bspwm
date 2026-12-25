@@ -1,5 +1,6 @@
 #!/bin/bash
 set -euo pipefail
+SECONDS=0
 
 C_RST='\033[0m'
 C_INFO='\033[1;34m'
@@ -17,12 +18,39 @@ if [ "$EUID" -eq 0 ]; then
     exit 1
 fi
 
+info "Checking free disk space..."
+AVAIL_MB=$(df -Pm / | awk 'NR==2 {print $4}')
+if [ "$AVAIL_MB" -lt 3000 ]; then
+    warn "Low disk space on /: ${AVAIL_MB} MB available (recommended >= 3000 MB)"
+else
+    ok "Free disk space: ${AVAIL_MB} MB"
+fi
+
+info "Checking internet connection..."
+CHECK_HOST="archlinux.org"
+if ! ping -c 1 -W 2 "$CHECK_HOST" >/dev/null 2>&1 && ! ping -c 1 -W 2 1.1.1.1 >/dev/null 2>&1; then
+    err "No internet connection. Connect to network and try again."
+    exit 1
+fi
+ok "Internet connection is active"
+
 SCRIPT_DIR="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)"
 
 sudo -v
 while true; do sudo -n true || exit 0; sleep 60; kill -0 "$$" || exit 0; done 2>/dev/null &
 SUDO_PID=$!
 trap 'kill "$SUDO_PID" 2>/dev/null || true' EXIT
+
+if [ -f /var/lib/pacman/db.lck ]; then
+    if pgrep -x pacman >/dev/null 2>&1; then
+        err "pacman is currently running. Wait for it to finish and try again."
+        exit 1
+    else
+        warn "Found stale /var/lib/pacman/db.lck without running pacman, removing..."
+        sudo rm -f /var/lib/pacman/db.lck
+        ok "Stale db.lck removed"
+    fi
+fi
 
 PACKAGESPACMAN=(
     "bspwm"
@@ -34,6 +62,7 @@ PACKAGESPACMAN=(
     "dunst"
     "kitty"
     "fish"
+    "fontconfig"
     "ttf-jetbrains-mono-nerd"
     "maim"
     "slop"
@@ -103,6 +132,13 @@ if paru -S --noconfirm --needed "${PACKAGESPARU[@]}"; then
     ok "AUR packages installed"
 else
     warn "Some AUR packages failed to install, continuing..."
+fi
+
+# Rebuild font cache
+if command -v fc-cache >/dev/null 2>&1; then
+    info "Rebuilding font cache..."
+    fc-cache -f
+    ok "Font cache rebuilt"
 fi
 
 # Ensure user directories exist
@@ -219,12 +255,13 @@ else
     warn "Could not enable ly@tty2.service"
 fi
 
-ok "All set!"
+ELAPSED=$SECONDS
+ok "All set! (done in $((ELAPSED / 60))m $((ELAPSED % 60))s)"
 
 if pgrep -x bspwm >/dev/null 2>&1; then
     bspc wm -r >/dev/null 2>&1 &
     sleep 0.5
-    dunstify -t 2500 -h string:x-dunst-stack-tag:system-notify -h int:transient:1 -a "Install Script" "✓ All set!" 2>/dev/null || true
+    dunstify -t 2500 -h string:x-dunst-stack-tag:system-notify -h int:transient:1 -a "Install Script" "✓ All set! ($((ELAPSED / 60))m $((ELAPSED % 60))s)" 2>/dev/null || true
 else
     info "Run 'sudo reboot' to start your desktop environment."
 fi
