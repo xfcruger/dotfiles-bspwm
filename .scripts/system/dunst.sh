@@ -34,16 +34,16 @@ case "$1" in
         while true; do
             paused=$(dunstctl is-paused 2>/dev/null)
             if [ -z "$paused" ]; then
-                cur="%{F#f44d0f}%{F-}"
+                cur="%{F#ffffff}%{F-}"
             elif [ "$paused" = "true" ]; then
-                cur="%{F#7a493c}%{F-}"
+                cur="%{F#414141}%{F-}"
             else
                 c=$(dunstctl count history 2>/dev/null)
                 [[ "$c" =~ ^[0-9]+$ ]] || c=0
                 if [ "$c" -gt 0 ]; then
-                    cur="%{F#f44d0f} $c%{F-}"
+                    cur="%{F#ffffff} $c%{F-}"
                 else
-                    cur="%{F#f44d0f}%{F-}"
+                    cur="%{F#ffffff}%{F-}"
                 fi
             fi
 
