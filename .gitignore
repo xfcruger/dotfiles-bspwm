@@ -1,0 +1,17 @@
+*.bak
+*.backup
+*.old
+*.orig
+*.tmp
+*.temp
+*.log
+*.swp
+*.swo
+*.swn
+*~
+.*.swp
+.cache/
+.DS_Store
+.Trash-*
+Thumbs.db
+.directory
