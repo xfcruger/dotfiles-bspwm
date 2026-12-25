@@ -5,7 +5,7 @@ configuration {
     icon-theme: "Adwaita";
     terminal: "kitty";
     drun-display-format: "{name}";
-    location: 6;
+    location: 2;
     disable-history: false;
     hide-scrollbar: true;
     matching: "fuzzy";
@@ -31,6 +31,7 @@ window {
     border-radius:    0px;
     width:            550px;
     padding:          15px;
+    y-offset: 48px;
 }
 
 mainbox {
