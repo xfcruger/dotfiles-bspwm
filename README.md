@@ -76,19 +76,19 @@ chmod +x install.sh
 - **kitty** — Fast, GPU-accelerated terminal emulator
 - **fish** — User-friendly command line shell
 - **btop** — Resource monitor
-- **firefox** — Web browser
-- **ttf-jetbrains-mono-nerd** — Patched Nerd Font with icons
+- **fontconfig** & **ttf-jetbrains-mono-nerd** — Font configuration and patched Nerd Font with icons
 - **maim** & **slop** — Command-line screenshot and region selection utilities
 - **feh** — Lightweight image viewer and wallpaper setter
 - **xclip** — X11 clipboard utility
 - **fastfetch** — System information tool
 - **pavucontrol** & **libnotify** — Audio volume control and desktop notification library
 - **libarchive** & **file** — Archive handling (`bsdtar`) and MIME type detection for the Rofi file manager
+- **pacman-contrib** & **xdg-user-dirs** — Automatic `paccache` cleanup timer and XDG user directories
 - **xorg-server**, **xorg-xinit**, **xorg-xrandr**, **xorg-xset**, **xorg-xsetroot** — Xorg display server and utilities
 - **base-devel** & **git** — Basic tools for building Arch Linux packages
 - **ly** — Lightweight TUI display manager
 
-## Installed via `git`:
+## Installed via `pacman` / `git` (auto-fallback):
 - **paru** — Feature-packed AUR helper and pacman wrapper
 
 ## Installed via `paru`:
