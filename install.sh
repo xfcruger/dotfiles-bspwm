@@ -224,16 +224,11 @@ echo "$USER ALL=(ALL) NOPASSWD: /usr/bin/tee /proc/acpi/wakeup" | sudo tee /etc/
 sudo chmod 440 /etc/sudoers.d/wakeup
 ok "Wakeup sudoers configured"
 
-# Limit journald logs & enable automatic paccache cleanup
-info "Configuring journald limit and paccache timer..."
-sudo mkdir -p /etc/systemd/journald.conf.d
-printf "[Journal]\nSystemMaxUse=100M\n" | sudo tee /etc/systemd/journald.conf.d/size.conf >/dev/null
-sudo systemctl enable --now paccache.timer 2>/dev/null || true# Configure X11 IgnoreABI & Performance for NVIDIA
-
 # Configure X11 IgnoreABI & Performance for NVIDIA
 if command -v nvidia-smi >/dev/null 2>&1 || grep -qi "nvidia" /proc/bus/pci/devices 2>/dev/null || lspci 2>/dev/null | grep -qi "nvidia"; then
     info "Configuring X11 for NVIDIA..."
     sudo mkdir -p /etc/X11/xorg.conf.d
+    sudo rm -f /etc/X11/xorg.conf.d/20-nvidia.conf
     cat << 'EOF' | sudo tee /etc/X11/xorg.conf.d/20-nvidia.conf >/dev/null
 Section "ServerFlags"
     Option "IgnoreABI" "true"
@@ -263,10 +258,14 @@ Section "Screen"
 EndSection
 EOF
     sudo chmod 644 /etc/X11/xorg.conf.d/20-nvidia.conf
-    ok "NVIDIA X11 config installed (20-nvidia.conf)"
+    ok "NVIDIA X11 config installed"
 fi
 
-
+# Limit journald logs & enable automatic paccache cleanup
+info "Configuring journald limit and paccache timer..."
+sudo mkdir -p /etc/systemd/journald.conf.d
+printf "[Journal]\nSystemMaxUse=100M\n" | sudo tee /etc/systemd/journald.conf.d/size.conf >/dev/null
+sudo systemctl enable --now paccache.timer 2>/dev/null || true
 ok "System cleanup configured"
 
 # Set default shell to fish
