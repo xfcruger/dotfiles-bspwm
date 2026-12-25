@@ -82,6 +82,7 @@ PACKAGESPACMAN=(
     "file"
     "pacman-contrib"
     "xdg-user-dirs"
+    "picom"
     "xorg-xset"
     "xorg-xsetroot"
     "xorg-xrandr"
