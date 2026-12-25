@@ -50,13 +50,13 @@ PACKAGESPARU=(
 
 # Pacman Update
 echo "Update pacman..."
-sudo pacman -Syu --noconfirm
+sudo pacman -Syu --noconfirm --noprogressbar --disable-download-timeout
 
 # Pacman Install
 echo "Installing utilities..."
 for package in "${PACKAGESPACMAN[@]}"; do
     echo "Installing $package..."
-    if sudo pacman -S --noconfirm --needed "$package"; then
+    if sudo pacman -S --noconfirm --noprogressbar --needed --disable-download-timeout "$package"; then
         echo "✓ $package installed"
     else
         echo "✗ Error while installing $package"
@@ -74,12 +74,12 @@ else
     if [[ "$ans" == "g" ]]; then
         echo "Installing paru from git..."
         rm -rf /tmp/paru-build
-        git clone https://aur.archlinux.org/paru.git /tmp/paru-build
+        git clone https://archlinux.org /tmp/paru-build
         (cd /tmp/paru-build && makepkg -si --noconfirm)
         rm -rf /tmp/paru-build
     elif [[ "$ans" == "p" ]]; then
         echo "Installing paru from pacman..."
-        sudo pacman -S --noconfirm --needed paru
+        sudo pacman -S --noconfirm --noprogressbar --needed --disable-download-timeout paru
     else
         echo "Invalid option: $ans"
         exit 1
