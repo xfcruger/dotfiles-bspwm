@@ -83,6 +83,7 @@ PACKAGESPACMAN=(
     "pacman-contrib"
     "xdg-user-dirs"
     "picom"
+    "cpupower"
     "xorg-xset"
     "xorg-xsetroot"
     "xorg-xrandr"
@@ -166,6 +167,13 @@ else
     warn "wall.jpg not found, skipping"
 fi
 
+# Copy .xprofile
+if [ -f "$SCRIPT_DIR/.xprofile" ]; then
+    info "Copying .xprofile..."
+    cp -f "$SCRIPT_DIR/.xprofile" "$HOME/"
+    ok ".xprofile copied"
+fi
+
 # Copy fish config
 if [ -d "$SCRIPT_DIR/usr/share/cachyos-fish-config" ]; then
     info "Copying fish config..."
@@ -218,11 +226,13 @@ info "Setting executable permissions..."
 [ -d "$HOME/.scripts" ] && find "$HOME/.scripts" -maxdepth 2 -type f -name "*.sh" -exec chmod +x {} +
 ok "Permissions set"
 
-# Allow wakeup toggle without password for suspend
-info "Configuring ACPI wakeup permissions..."
+# Allow wakeup & cpupower without password
+info "Configuring sudoers permissions..."
 echo "$USER ALL=(ALL) NOPASSWD: /usr/bin/tee /proc/acpi/wakeup" | sudo tee /etc/sudoers.d/wakeup >/dev/null
 sudo chmod 440 /etc/sudoers.d/wakeup
-ok "Wakeup sudoers configured"
+echo "$USER ALL=(ALL) NOPASSWD: /usr/bin/cpupower" | sudo tee /etc/sudoers.d/cpupower >/dev/null
+sudo chmod 440 /etc/sudoers.d/cpupower
+ok "Sudoers rules configured"
 
 # Limit journald logs & enable automatic paccache cleanup
 info "Configuring journald limit and paccache timer..."
