@@ -74,7 +74,7 @@ else
     if [[ "$ans" == "g" ]]; then
         echo "Installing paru from git..."
         rm -rf /tmp/paru-build
-        git clone https://archlinux.org /tmp/paru-build
+        git clone https://aur.archlinux.org/paru.git /tmp/paru-build
         (cd /tmp/paru-build && makepkg -si --noconfirm)
         rm -rf /tmp/paru-build
     elif [[ "$ans" == "p" ]]; then
